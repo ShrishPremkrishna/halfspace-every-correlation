@@ -1,0 +1,22 @@
+comparison_of : firstTwoLevels → firstFourLevels → comparison
+Vote.condorcet_of : comparison → condorcet
+Vote.condorcetSharp_of : comparison → condorcetSharp
+infimum_of : comparison → infimum
+Vote.majorities_holds : majorities
+Vote.condorcetLimit_holds : condorcetLimit
+not_atZero : ¬atZero
+'EveryCorrelation.comparison_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.Vote.condorcet_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.Vote.condorcetSharp_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.infimum_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.Vote.majorities_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.Vote.condorcetLimit_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.not_atZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Every.Band.Paper.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Every.Band.Paper.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Every.Band.Paper.mean_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Every.Band.Paper.kk_vaaler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.Vote.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.Vote.guilbaud_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.Vote.from_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.Vote.five' depends on axioms: [propext, Classical.choice, Quot.sound]

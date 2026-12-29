@@ -1,0 +1,225 @@
+\section{Failure forces a small fourth sum}\label{sec:caps}
+In this section $f$ is the fixed sign with $S_r(f)\le G(r)$, $r>\frac12$, and $W_j=W_j(f)$. By~\eqref{eq:three}, $\sum_jr^{j-1}W_j\le J_r$, and $W_1=x^2\ge K$. We write $g_1=x'v+\zeta$ with $\zeta\perp v$.
+
+\begin{proposition}\label{prop:caps}
+In each row of Table~\ref{tab:rows}, $B\le C_2$ and $x<\kappa+cB$. Moreover,
+\begin{equation}\label{eq:keep}
+ \norm{h_r(U)}_{1/r}^2-J_r+2\,\delta\chi_r\le2\kappa u_rcB,
+\end{equation}
+where $\delta\chi_r$ is defined in~\eqref{eq:chi} for $Y=U$.
+\end{proposition}
+The proof has four steps: no coefficient of $f$ is large, then $B\le C_0$ by a test of degree seven, then $B\le C_1$ and $B\le C_2$ by a cubic test together with the inverse norm, and last the bound for $x$.
+
+\subsection{The largest coefficient}
+\begin{lemma}\label{lem:half}
+$\abs{\widehat f(\{i\})}<\frac12$ for all $i$. Hence $\mu<1/(2\kappa)<.628$ and $B\le\mu^2<.628^2$.
+\end{lemma}
+\begin{proof}
+If $a_i=0$ the coefficient is $0$. Otherwise reflect so that $a_i>0$, and suppose $\theta=\widehat f(\{i\})\ge\frac12$. Let $f_i$ be the restriction of $f$ to $X_i=1$ and $h$ its odd part. As $f$ is odd, $\E f_i=\theta$, and $\norm h^2=\Pr(f_i(X)\ne f_i(-X))=1-\theta\le\frac12$. The odd lift of $f_i$ is $f$, so $S_r(f)=rS_r(f_i)+\tau S_r(h)$. Let $g=\sgn_0$ of the revealed part of the form without its $i$th term. The constant $a_i$ belongs to the part that is not revealed, so as in Lemma~\ref{lem:three} $\Lambda:=\E f_ig=\E hg=\frac12(1-S_r(f_i))$, and failure becomes
+\[
+ \frac{J_d-d}r\le\frac\Lambda d-\frac{dS_r(h)}r .
+\]
+Let $\ell=.565-d>0$. Add $\ell(\frac12-\norm h^2)\ge0$ on the right and complete the square in each coefficient of $h$. By $d^{2(j-1)}=\tau^{j-1}2^{1-j}$ the right side is at most
+\[
+ \frac\ell2+\frac14\sum_{j\,\mathrm{odd}}\frac{\tau^{j-1}}{\ell+dr^{j-1}}2^{1-j}W_j(g)\le\frac\ell2+\frac K{4(.565)}+\frac{(\frac23-K)\tau^2}{4(\ell+dr^2)},
+\]
+where $W_j(g)$ is the pure weight. We used $\norm{g_1}^2\le K$, the third inequality in~\eqref{eq:three}, and that the multiplier decreases in $j$. Now $K<2(.565)^2$, $\ell+dr^2=.565-4d^3(1-d^2)\ge.19$ and $(\frac23-K)/.19<\frac16$, so the right side is at most $.565-\frac d2+\frac{d^4}6$. But $J_d\ge.6366(1+\frac{d^2}6)$, and
+\[
+ .6366\bigl(1+\tfrac{d^2}6\bigr)-d-(1-2d^2)\bigl(.565-\tfrac d2+\tfrac{d^4}6\bigr)>0\qquad(0\le d\le\tfrac12),
+\]
+since its Bernstein coefficients of degree six are $\frac{179}{2500},\frac{449}{15000},\frac{5321}{600000},\frac{431}{200000},\frac{641}{225000},\frac{149}{45000},\frac1{2400}$. This is a contradiction.
+\end{proof}
+
+\subsection{The price of the mask}\label{sec:mask}
+Let $\vartheta=\frac14+\frac{\lambda\Delta}2$ with a parameter $\lambda\ge0$. In degrees $j\ge3$ use Young's inequality $d^{j-1}\abs{\widehat f(S)g_S}\le\vartheta\tau^{j-2}\widehat f(S)^2+\frac\tau{4\vartheta}2^{1-j}g_S^2$. By~\eqref{eq:three}
+\begin{equation}\label{eq:nine}
+ J_d\le xx'+\vartheta\sum_{j\ge3}\tau^{j-2}W_j+\frac\tau{4\vartheta}\Bigl(\frac23-x'^2-L\Bigr),\qquad L=\norm\zeta^2+\eta\sum_{i\ne k}(\E gY_iZ_k)^2 .
+\end{equation}
+Even a very good predictor has $L$ of order $B$, because its sign depends on how much has been revealed.
+
+\begin{lemma}\label{lem:mask}
+Let $\mu^2\le M$, $B\le C$, and
+\[
+\begin{gathered}
+ U_0=\kappa\Bigl(1-\frac1{2(1-15\pos{p-\frac16}^2)}\Bigr),\quad \delta_0=\frac\kappa p\Bigl(\frac{1-3p}{24}-\frac{.0021M}p\Bigr)_+,\\
+ F_*=1+\Bigl(\frac r\tau-1\Bigr)k-\frac r\tau k^2,\quad k=\min\Bigl(M,\frac\Delta{2r}\Bigr).
+\end{gathered}
+\]
+Then $\delta\ge\delta_0B$ and $L\ge\frac r{\tau F_*}\pos{U_0-(C+\frac\tau r)\frac\delta B}^2B$.
+\end{lemma}
+\begin{proof}
+For one coordinate and $\frac1{20}\le p\le\frac14$,
+\begin{equation}\label{eq:log}
+ \frac{u^2}2+\frac1p\log(1-p+p\cos u)\ge\frac{1-3p}{24}u^4-.0007u^6 .
+\end{equation}
+For $u^2\le64$ this is checked by \code{shrink.py}, with the terms of the logarithm through the third order and a bound for the rest. For $u^2\ge64$ the right side is negative and the left side is not. Put $u=tv_i/d$, sum over $i$ and use $e^y\ge1+y$. Then $\delta\ge\kappa-\E\abs V=K\int(\Psi-N)t^{-2}dt$ is at least $\kappa[\frac{(1-3p)B}{24p}-\frac{.0021D}{p^2}]$, and $D\le MB$.
+
+For the second bound let $A=\sum s_i\one_{i\in I}/p$. Conditioning on whether $i\in I$ gives
+\[
+ \frac{\E\abs V(A-1)}{1-p}=\sum_is_i\E\Bigl(\frac{\abs{v_i}}d-\abs{V-v_iY_i}\Bigr)_+=K\int_0^\infty\sum_is_i\frac{1-\cos(tv_i/d)}{1-p(1-\cos(tv_i/d))}\Psi(t)\frac{dt}{t^2} .
+\]
+The quotient is at most $\frac2r$, and at most $\frac{u^2}2(1-15\pos{p-\frac16}^2)^{-1}$ at $u=tv_i/d$. For $u\le2\pi$ the latter follows from $\frac1{1-\cos u}\ge\frac2{u^2}+\frac16+\frac{u^2}{120}$ by minimizing $1-(p-\frac16)\frac{u^2}2+\frac{u^4}{240}$. Apply the quadratic bound to $N$ and the constant one to $\Psi-N\ge0$. Replacing $\abs V$ by $gV$ on the left costs at most $(\E\abs V-x')/(1-p)\le\frac2r(\E\abs V-x')$. Together
+\[
+ \frac{\E gV(A-1)}{1-p}\le\frac{(\kappa-U_0)B}p+\frac{2\delta}r .
+\]
+Expand the left side in the basis. It is $\frac1p\sum v_i^3\,\E gY_i+\frac1{\sqrt{p(1-p)}}\sum_{i\ne k}v_is_k\,\E gY_iZ_k$, and $\sum v_i^3\,\E gY_i=x'B+\sum v_i^3\zeta_i$. Since $\zeta\perp v$, $\sum v_i^3\zeta_i$ is the product of $\zeta$ with $(v_i^3)_i-Bv$, a vector of norm $\sqrt{D-B^2}$. Also $\sum_{i\ne k}s_is_k^2=B-D$. Cauchy's inequality yields
+\[
+ \frac Bp\Bigl[U_0-\Bigl(B+\frac\tau r\Bigr)\frac\delta B\Bigr]_+\le\sqrt L\,\Bigl(\frac{D-B^2}{p^2}+\frac{2(B-D)}{pr}\Bigr)^{1/2} .
+\]
+The last bracket is $\frac{2B}{pr}[1+(\frac r\tau-1)\frac DB-\frac r\tau B]$, and $B\ge(D/B)^2$, $D/B\le M$. Maximize the quadratic in $D/B$.
+\end{proof}
+
+Insert $x'=\kappa-\delta$ in~\eqref{eq:nine}. As $x\ge\kappa$ and $1-\frac\tau{2\vartheta}=\frac\Delta\vartheta(\frac14+\frac\lambda2)$,
+\begin{equation}\label{eq:priced}
+ J_d\le\kappa x+\vartheta\sum_{j\ge3}\tau^{j-2}W_j+\frac\tau{4\vartheta}\Bigl(\frac23-K\Bigr)-\Delta\cP B,
+\end{equation}
+\begin{equation}\label{eq:price}
+ \cP=\cP(\lambda;M,C)=\min_{k\ge\delta_0}\Bigl\{\frac{(\frac14+\frac\lambda2)\kappa}\vartheta k+\frac r{4\vartheta\Delta F_*}\Bigl(U_0-\bigl(C+\tfrac\tau r\bigr)k\Bigr)_+^2\Bigr\} .
+\end{equation}
+
+\subsection{A test of degree seven}
+\begin{lemma}\label{lem:seven}
+Let $\mu^2\le M\le.628^2$, $B\le C$ and $b,e,c>0$ with $4L_3L_7\ge L_5^2$, where $L_3=\frac b3+\frac e2+\frac{5c}8$, $L_5=\frac e{20}+\frac c8$, $L_7=\frac c{168}$. Then
+\begin{equation}\label{eq:seven}
+ \frac{bW_3+eW_5+cW_7}K\ge\frac b6+\frac{3e}{40}+\frac{5c}{112}+\Bigl[b\Bigl(1-\frac{2B}3\Bigr)+\frac{3e}4+\frac{5c}8\Bigr]\Bigl(\frac x\kappa-1\Bigr)-\cE B,
+\end{equation}
+\begin{equation}\label{eq:fee}
+ \cE=M\bigl[X+M(H+n)\bigr]_+-nM^2+C[Z]_+,\qquad n=\min(0,H),
+\end{equation}
+for all numbers $X,H,Z$ not smaller than those in~\eqref{eq:XHZ}.
+\end{lemma}
+\begin{proof}
+\emph{Moments.} Let $j_0=j_0(M)$, $u_3=j_2(M)$ as in Lemma~\ref{lem:abs3}, $W=4M/\pi^2$, and
+\[
+ u_5=60\bigl(\tfrac1{144}+\tfrac{6M}{540}+\tfrac{15M^2}{2025}\bigr),\quad u_7=2520\bigl(\tfrac1{144}+\tfrac{2M}{540}+\tfrac{3M^2}{2025}\bigr).
+\]
+Then
+\begin{equation}\label{eq:mom}
+\begin{aligned}
+ \E\abs U^3/\kappa&\le2-\tfrac B2-\bigl(\tfrac2{15}-6j_0\bigr)D+u_3B^2,\\
+ \E\abs U^5/\kappa&\ge8-10B+\bigl(\tfrac83-120j_0W\bigr)D-u_5B^2,\\
+ \E\abs U^7/\kappa&\le48-140B+(112+5040j_0W^2)D+u_7B^2 .
+\end{aligned}
+\end{equation}
+Indeed, with $y=\frac{Bt^4}{12}+\frac{Dt^6}{45}$ the product satisfies $N-\Pi\ge N(y-\frac{y^2}2)-\one_{t>\pi/2\mu}\abs\Pi$. For odd $j$ let $p_j$ be the Taylor polynomial of the cosine of degree $j-1$. Integrating by parts $j-1$ times in~\eqref{eq:abs},
+\[
+ \abs u^j=(-1)^{(j+1)/2}j!\,K\int_0^\infty\frac{\cos(tu)-p_j(tu)}{t^{j+1}}\,dt ,
+\]
+where the numerator is $O(t^{j+1})$ at $0$ and $O(1+t^{j-1})$ at $\infty$. Take the mean over $U$ and subtract the normal case. As $\E U^4=3-2B$ and $\E U^6=15-30B+16D$, the differences of the three moments from the normal ones are $-6K$, $120K$, $-5040K$ times the integrals of
+\[
+ \frac{N-\Pi}{t^4},\qquad\frac{N-\Pi-\frac{Bt^4}{12}}{t^6},\qquad\frac{N-\Pi-\frac{Bt^4}{12}+\frac{(30B-16D)t^6}{720}}{t^8} .
+\]
+Insert the lower bound of $N-\Pi$. The part linear in $B$ and $D$ is integrated with
+\[
+ \int_0^\infty\frac{N-1}{t^2}dt=-\frac1\kappa,\qquad\int_0^\infty\frac{N-1+\frac{t^2}2}{t^4}dt=\frac1{3\kappa} ,
+\]
+and gives $-\frac B2-\frac{2D}{15}$, $-10B+\frac{8D}3$ and $-140B+112D$ in units of $\kappa$. In the tail use Lemma~\ref{lem:cos}(iii) and $t^{-2}\le W$, and in $y^2$ use $D\le MB$. This gives the other terms.
+
+\emph{Three squares.} Let $\mathsf P=-\frac b6\He_3+\frac e{40}\He_5-\frac c{336}\He_7$ with the monic Hermite polynomials. Its linear part is $\frac12(b+\frac{3e}4+\frac{5c}8)U$, and the rest of $2\mathsf P$ is $-L_3U^3+L_5U^5-L_7U^7\le0$ for $U\ge0$. So $\E f\cdot2\mathsf P(U)$ is at least the value with $\abs U$ in the nonlinear part and $x$ in the linear one. Completing squares in the degrees three, five and seven of $f/\kappa$,
+\[
+ \frac{bW_3+eW_5+cW_7}K\ge\frac2\kappa\E f\mathsf P(U)-\frac{2x}\kappa\E U\mathsf P(U)-\frac{\norm{\mathsf P_3}^2}b-\frac{\norm{\mathsf P_5}^2}e-\frac{\norm{\mathsf P_7}^2}c,
+\]
+where $\mathsf P_j$ is the part of $\mathsf P(U)$ in degree $j$ and $\E U\mathsf P(U)=\frac{bB}3-e(\frac B4-\frac{2D}5)-c(\frac D3+\frac{5B^2}{12}-\frac{17F}{21})\le\frac{bB}3$. The coefficient of $\He_k(U)$ at $S$ is $k!$ times the coefficient of $t^k$ in
+\[
+ e^{-t^2/2}\prod_i\cosh(tv_i)\prod_{i\in S}\tanh(tv_i)=t^{\abs S}\prod_{i\in S}v_i\Bigl(1-\frac{a_S}3t^2+\frac{w_S}{15}t^4+\dots\Bigr),
+\]
+where $a_S=\sum_Ss_i$, $d_S=\sum_Ss_i^2$, $w_S=\frac76d_S+\frac56a_S^2-\frac54B$. So, divided by $\prod_Sv_i$, the coefficients of $\mathsf P(U)$ are $-(b+ea_S+cw_S)$, $3e+5ca_S$, $-15c$ in the three degrees.
+
+\emph{Norms.} Write $[y]_j=\sum_{\abs S=j}y_S\prod_Ss_i$. Then
+\[
+\begin{gathered}
+ [1]_3=\tfrac{1-3B+2D}6,\qquad[a]_3=\tfrac{B-B^2-2D+2F}2,\qquad[d]_3\le\tfrac{D-2(1-M)F}2,\\
+ [a^2]_3\le\tfrac D2+B^2-(2-M)F,\quad[a]_5\le\tfrac{B-4D+6F}{24},\quad[a^2]_5\le\tfrac{D-(4-6M)F}{24}+\tfrac{B^2-F}6,\\
+ j!\,[1]_j\le1-\tbinom j2B+2\tbinom j3D+3\tbinom j4B^2-4\tbinom j4F\quad(j=5,7).
+\end{gathered}
+\]
+The first two are identities. For the next four, $[\sum_{i\in S}s_i^\nu]_j\le\sum_is_i^{\nu+1}(1-s_i)^{j-1}/(j-1)!$, the products $s_is_k$ with $i\ne k$ in $a_S^2$ contribute at most $(B^2-F)/(j-2)!$ to $[a^2]_j$, and $\sum s_i^5\le MF$. For the last one take $j$ independent draws from the law $(s_i)$ and let $k,t,l$ count the equal pairs, triples and quadruples among the draws. Then $1-k+\binom k2-t-4l\ge\one_{k=0}$. For one repeated block this is a check of the sizes $2,\dots,7$, and combining two blocks adds $k_1k_2-1\ge0$. Take expectations. Two pairs that intersect lie in a triple, which contains three of them, and there are $3\binom j4$ pairs of disjoint pairs, so $\E\binom k2=3\binom j3D+3\binom j4B^2$. In degree three $0\le w_S+\frac54B\le\frac{11}3Ma_S$, because $d_S\le Ma_S$ and $a_S\le3M$. Expand $(ea+cw)^2$ around $w=-\frac54B$, keep only $ea$ in the negative cross term and use $[a]_3\ge\frac B2\pos{1-C-2M}$, $[1]_3\le\frac16$:
+\[
+ [(ea+cw)^2]_3\le\bigl(e+\tfrac{11}3Mc\bigr)^2[a^2]_3-\tfrac54ecB^2\pos{1-C-2M}+\tfrac{25}{96}c^2B^2 .
+\]
+Collect terms, with $A_2=(e+\frac{11}3Mc)^2/b$. The constants give the first terms of~\eqref{eq:seven}, the terms linear in $B$ cancel except in the coefficient of $\frac x\kappa-1$, and the loss is at most $XD+HF+ZB^2$ with
+\begin{equation}\label{eq:XHZ}
+\begin{aligned}
+ X={}&\tfrac45e-\tfrac23c+\bigl(6j_0-\tfrac2{15}\bigr)L_3+\bigl(120j_0W-\tfrac83\bigr)L_5+(112+5040j_0W^2)L_7\\
+ &+\tfrac b3-2e+2c+\tfrac{A_2}2+\tfrac{3e}2-5c+\tfrac{25c^2}{24e}+\tfrac{25c}8,\\
+ H={}&\tfrac{34}{21}c+2e+\tfrac{15}2c-\tfrac{3e}2-\tfrac{25c}4-\tfrac c3(17-12M)-(2-M)A_2-\tfrac{25c^2}e\bigl(\tfrac{4-6M}{24}+\tfrac16\bigr),\\
+ Z={}&-\tfrac56c+u_3L_3+u_5L_5+u_7L_7-e+\tfrac{35}{12}c+A_2-\tfrac{5ec}{4b}\pos{1-C-2M}\\
+ &+\tfrac{25c^2}{96b}+\tfrac{9e}8+\tfrac{25c^2}{6e}+\tfrac{75c}{16} .
+\end{aligned}
+\end{equation}
+If $X,H,Z$ are replaced by upper bounds, the loss does not decrease. Finally $F\le MD$ if $H\ge0$, and $F\ge2MD-M^2B$ if $H<0$, by $\sum s_i^2(s_i-M)^2\ge0$. With $D\le MB$ this gives~\eqref{eq:fee}.
+\end{proof}
+
+\emph{The first bound of $B$.} Take a parameter $\varpi\in(0,1]$ and
+\[
+ A=\frac{1+\vartheta\tau+\frac34\varpi\vartheta\tau^3+\frac58\varpi^2\vartheta\tau^5}{2+r^2+\frac34\varpi r^4+\frac58\varpi^2r^6},\quad(b,e,c)=\bigl(Ar^2-\vartheta\tau,\ \varpi(Ar^4-\vartheta\tau^3),\ \varpi^2(Ar^6-\vartheta\tau^5)\bigr) .
+\]
+Then $\vartheta\sum_{j\ge3}\tau^{j-2}W_j\le A(J_r-x^2)-bW_3-eW_5-cW_7$ if $b,e,c>0$, since $\tau<r$. Insert this and~\eqref{eq:seven} in~\eqref{eq:priced}. By the choice of $A$, $2A+b+\frac34e+\frac58c=1$, and the terms linear in $\frac x\kappa-1$ cancel except $\frac23bB(\frac x\kappa-1)$. With $-A(\frac x\kappa-1)^2$ it costs at most $b^2B^2/(9A)$. Divide by $\Delta$ and write $\bar b=b/\Delta$, $\bar e$, $\bar c$ similarly:
+\begin{equation}\label{eq:start}
+\begin{aligned}
+ \Bigl[\cP-K\Bigl(\cE(\bar b,\bar e,\bar c)+\frac{\Delta\bar b^2C}{9A}\Bigr)\Bigr]B\le{}&\frac{J_r-\frac23}{2\Delta}+\frac{\frac23-J_d}\Delta-\frac{(\frac14+\frac\lambda2)(\frac23-K)}{2\vartheta}\\
+ &-\frac{\frac12-A}\Delta(J_r-K)-K\Bigl(\frac{\bar b}6+\frac{3\bar e}{40}+\frac{5\bar c}{112}\Bigr) .
+\end{aligned}
+\end{equation}
+For the calculation the quotients are written without division by $\Delta$. Let $k_1=\frac{1+r}4$, $k_{i+1}=r^2k_i+\frac14\tau^{2i-1}$, $y_i=\varpi^{i-1}(k_i-\frac\lambda2\tau^{2i-1})$, $z_i=\varpi^{i-1}r^{2i}$ for $i\le3$, and $\mathsf T(y)=y_1+\frac34y_2+\frac58y_3$. Then $(\frac12-A)/\Delta=\mathsf T(y)/(2+\mathsf T(z))=:A'$ and $(\bar b,\bar e,\bar c)=y-A'z$. The first two fractions on the right of~\eqref{eq:start} are secants of power series with positive coefficients, in $r$ and in $p$. The program \code{shrink.py} starts with $C=.628^2$ in intervals of $r$ of length $.001$, takes $M=\min(.628^2,\sqrt C)$ and lowers $C$ by~\eqref{eq:start} up to twelve times, with the parameters
+\[
+ (\lambda,\varpi)=(.5,.1),(.1,.5)^2,(.1,.65),(.075,.75),(.075,.9),(.075,1)^4,(.05,1)^2 ,
+\]
+until $C<C_0$. It succeeds in all $400$ intervals. So $B\le C_0$. In particular $\mu\le C_0^{1/4}<.402$.
+
+\subsection{Matching with the inverse norm}\label{sec:match}
+\begin{lemma}\label{lem:match}
+Let $B\le C\le.026$. With $I(z)=\kappa\int_0^zt^4(1-\frac{t^2}{z^2})N(t)\,dt$ and $\mathcal F(C)$ from~\eqref{eq:F} put
+\[
+ \Xi=\kappa\Bigl[.035\sqrt C\,I(1.5\sigma)+\frac{5C}{288}\Bigr]+1.8\,K\sigma^2\mathcal F(C) .
+\]
+Then $2r\,\delta\chi_r\le[-\frac{rn_r}6+2\kappa\sigma\Xi]B$ for $Y=U$. If $C\le C_j$ in a row of Table~\ref{tab:rows}, then
+\begin{equation}\label{eq:Omega}
+ D_r(v)-G(r)+2r\,\delta\chi_r\le\Omega B,\qquad\Omega=R(r,C)+2\kappa\sigma\Xi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use~\eqref{eq:chi} with $rh_r=\psi$, $ru_r=\sigma$. The term $\frac{Bt^4}{12}N$ of $N-\Pi$ gives $-\frac{n_r}{12}B$. The remainders are at most $.035Dt^6N$ from above, where $g_0(t/\sigma)\le\pos{1-t^2/(1.5\sigma)^2}$ and $D\le\sqrt CB$, and $\frac{B^2t^8}{288}N$ from below, where $-g_0\le\frac13$ and $K\int t^6N=15\kappa$. Beyond $t=\pi/2\mu$ apply them to $N$ alone and use $\abs{g_0(t/\sigma)}\le1.8\,\sigma^2/t^2$, since $t/\sigma\ge\pi/(2C^{1/4}\sigma)>1.5$, and~\eqref{eq:F} for $\abs\Pi$. Add~\eqref{eq:inv}. The terms with $n_r$ cancel.
+\end{proof}
+
+\subsection{A cubic test}
+Let $r\ge.6$, $\lambda=.05$, $B\le C\in\{C_0,C_1\}$, $h=C^{1/4}\le.402$, $M=\sqrt C$, and
+\[
+ \bar\alpha=\frac{\vartheta\tau^3}{r^4},\quad\bar a=\frac{1-2\bar\alpha}\Delta=\frac{r^2+\tau^2-.55\tau^3}{r^4},\quad\bar b=\frac{\vartheta\tau}{r^2},\quad\ell=\frac{\sqrt{1-r^2}}2(\bar a+\bar b) .
+\]
+
+\begin{lemma}\label{lem:cubic}
+Let $H_3$ have the coefficients $-\kappa v_iv_jv_k$ and $e_3=\norm{r^{-3}\widehat\psi_3-H_3}/\sqrt B$, where $\widehat\psi_3$ is the degree-three part of $\psi(U)$. If $\bar b<\ell r^2$ and $5\kappa(\bar a+\bar b-\frac{25}3\bar b)>\frac{2\ell}r$, then
+\begin{equation}\label{eq:cubic}
+\begin{aligned}
+ \Bigl[\cP-\frac{\bar be_3^2}{1-\bar b/(\ell r^2)}-\frac\ell r\Omega\Bigr]B\le{}&\frac{J_r-\frac23}{2\Delta}+\frac{\frac23-J_d}\Delta-\frac{.55(\frac23-K)}{4\vartheta}\\
+ &-\frac{\bar a}2(J_r-K)+\frac{\bar bK}6+20.8\,\bar b\kappa e^{-25/2} .
+\end{aligned}
+\end{equation}
+Moreover
+\begin{equation}\label{eq:e3}
+ e_3\le\frac\kappa{\sqrt6}\Bigl[\frac{(1-2r^2h^2)^{-3/2}-1}h+2.55hr^4\Bigr]+\frac{K\sigma^2e^{-\pi^2/(8h^2\sigma^2)}}{r^3(\pi/2)^2}+.002 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+As $\tau<r$, $\vartheta\sum_{j\ge3}\tau^{j-2}W_j\le\bar\alpha(J_r-x^2)+\Delta\bar bW_3$. Insert this in~\eqref{eq:priced}, use $-x^2\le K-2\kappa x$, add $\Delta\frac\ell r(G(r)-S_r(f))\ge0$ and complete the square of $f$ against $\psi(U)$ in all degrees:
+\[
+ \bar bW_3-\frac\ell rS_r(f)\le2\bar b\ip f{H_3}-\bar b\norm{H_3}^2-\frac{2\ell}r\E f\psi(U)+\frac\ell rD_r+\frac{\bar be_3^2B}{1-\bar b/(\ell r^2)} .
+\]
+The last term is the maximum of $\bar b\norm{y-H_3}^2-\ell r^2\norm{y-r^{-3}\widehat\psi_3}^2$. Moreover $\norm{H_3}^2=\frac K6(1-3B+2D)$ and $6\ip f{H_3}=\kappa(\E f(3U-U^3)-2xB)$. So, apart from the $B$ terms, $f$ is paired with
+\[
+ \kappa(\bar a+\bar b)U-\frac{2\ell}r\psi(U)-\frac{\bar b\kappa}3U^3 .
+\]
+For $U\ge0$ this is $2\ell\chi_r(U)-\frac{\bar b\kappa}3U^3$, by the choice of $\ell$. Divided by $U$ it is concave in $U^2$, it vanishes at $0$, and it is positive at $U=5$ by assumption. So it has the sign of $U$ for $\abs U\le5$, and since $\chi_r$ increases, replacing $f$ by the sign of $U$ costs at most $\frac{2\bar b\kappa}3\E\pos{\abs U^3-125}\le4\bar b\kappa(5+\frac15)e^{-25/2}$ by $\Pr(\abs U>y)\le2e^{-y^2/2}$. By~\eqref{eq:cos} and Lemma~\ref{lem:cos}(iii), $2\kappa-\E\abs U^3\le\kappa(\frac B2+D)$, since $\mu<.416$. With $x\ge\kappa$ all terms in $B$ and $D$ from the cubic part cancel. Use $\E\chi_r(\mathcal N)=Ku_r-J_r$ and~\eqref{eq:Omega}, and divide by $\Delta$.
+
+For~\eqref{eq:e3} write the coefficients of $r^{-3}\widehat\psi_3$ by the sine integral with frequency $rt$. Without the factor $-Kt^2N(t)\prod_{i\in S}v_i$ the integrand is $\prod_{i\in S}e^{r^2t^2s_i/2}\sinc(rtv_i)\prod_{i\notin S}e^{r^2t^2s_i/2}\cos(rtv_i)$. For $rt\mu\le\frac\pi2$ the second product lies between $1-.17Br^4t^4$ and $1$, and the first between $1$ and $e^{r^2t^2a_S/3}$. By convexity the excess is at most $(e^{r^2t^2h^2}-1)a_S/(3h^2)$. Here $[a^2]_3\le\frac{D+2B^2}2\le\frac{h^2+2h^4}2B$, so the factor $a_S/(3h^2)$ has norm at most $\frac{\sqrt{1+2h^2}}{3\sqrt2\,h}\sqrt B\le\frac{\sqrt B}{\sqrt6\,h}$. The defect of the second product has norm at most $.17Br^4t^4/\sqrt6$, and $\sqrt B\le h$. Integration against $Kt^2N$ gives the bracket. Now let $rt\mu\ge\frac\pi2$ and use $1/\sqrt B\le1/\mu^2$. The actual part has at most the norm of $\sin(rtU)$, at most $1$, and $\int_l^\infty e^{-t^2/(2\sigma^2)}\frac{dt}t\le\frac{\sigma^2}{l^2}e^{-l^2/(2\sigma^2)}$ at $l=\frac\pi{2\mu}$ gives the next term with $\mu$ for $h$. The reference part is at most $\frac K{\sqrt6\,\mu^2}(l+\frac1l)e^{-l^2/2}$ with $l=\frac\pi{2\mu r}>4$. Both increase with $\mu$, so we may put $\mu=h$, and then the last one is less than $.002$.
+\end{proof}
+
+\emph{The bounds $C_1$ and $C_2$.} Apply~\eqref{eq:cubic} with $C=C_0$, then with $C=C_1$. For the first row of the table nothing is to do. The program \code{shrink.py} takes $R(r,C)$ and $\Xi$ on the intervals of Section~\ref{sec:inverse} and bisects them for the other coefficients. It checks that the left bracket is positive and that the quotient is below the next bound, in $2805$ intervals.
+
+\subsection{The bound for $x$}
+For all values, $f\psi(U)\ge\kappa\sigma fU-r\chi_r(U)$. Completing the square against $\psi(U)$,
+\begin{equation}\label{eq:last}
+ S_r(f)-G(r)\ge2\E f\psi(U)-D_r-G(r)\ge2\kappa\sigma(x-\kappa)-\bigl[D_r-G(r)+2r\,\delta\chi_r\bigr] .
+\end{equation}
+By failure and~\eqref{eq:Omega} with $C=C_2$, $x-\kappa\le\frac\Omega{2\kappa\sigma}B$, where $B>0$, and $\frac\Omega{2\kappa\sigma}=\frac R{2\kappa\sigma}+\Xi<c$ by \code{shrink.py}. Dividing~\eqref{eq:Omega} by $r$ gives~\eqref{eq:keep}. This proves Proposition~\ref{prop:caps}.\qed

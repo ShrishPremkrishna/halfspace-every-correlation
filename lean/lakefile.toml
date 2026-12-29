@@ -1,0 +1,71 @@
+name = "HalfspacesEveryCorrelation"
+version = "1.0.0"
+defaultTargets = ["Solution"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "HalfspaceDegreeThree"
+git = "https://github.com/ShrishPremkrishna/halfspaces-degree-three"
+rev = "344ff4b18bee5ec58c10a722137aa4bb6ce5e66c"
+subDir = "lean"
+
+[[require]]
+name = "HalfspaceTwoLemmas"
+git = "https://github.com/ShrishPremkrishna/halfspace-two-over-pi"
+rev = "225394ea0fa5b10e470b3ffec31a9cdb5498cfc1"
+subDir = "lean"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "Cube"
+globs = ["Cube.+"]
+
+[[lean_lib]]
+name = "Gauss"
+globs = ["Gauss.+"]
+
+[[lean_lib]]
+name = "Erasure"
+globs = ["Erasure.+"]
+
+[[lean_lib]]
+name = "Common"
+globs = ["Common.+"]
+
+[[lean_lib]]
+name = "Wide"
+globs = ["Wide.+"]
+
+[[lean_lib]]
+name = "Band"
+globs = ["Band.+"]
+
+[[lean_lib]]
+name = "Below"
+globs = ["Below.+"]
+
+[[lean_lib]]
+name = "Vote"
+globs = ["Vote.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "SolutionAudit"
+
+[[lean_lib]]
+name = "Final"
+
+[[lean_lib]]
+name = "Audit"

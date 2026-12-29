@@ -1,0 +1,188 @@
+\section{The errors}\label{sec:bounds}
+All bounds of this section are finally divided by $\Delta B$. For $T_f$ and $T_g$ a factor $\Delta$ is available, because $r^2-p$ and $\frac14-p$ are multiples of $\Delta$. The single test $h_d(U)$ occurs only for $r\ge.635$, and there we divide by $\Delta\ge.27$. In this section $\xi\ge0$ is a frequency and $y=\xi^2$. Fix
+\[
+ \xi_0=3.75,\qquad y_0=\xi_0^2,\qquad R_0=\xi_0(C/B)^{1/4} .
+\]
+In all rows $\sqrt Cy_0\le.995$, $m\sqrt Cy_0\le9.8$ and $mC\le.033$.
+
+\subsection{Repeated indices}\label{sec:coll}
+Let $P_j$ be the probability that $j$ independent draws from the law $(s_i)$ are distinct. Then $\norm H_z^2=\sum\gamma_jz^{j-1}P_j$, $L_z=\sum\gamma_jz^{j-1}(1-P_j)$, and
+\begin{equation}\label{eq:draws}
+ 0\le\binom j2B-(1-P_j)\le2\binom j3D+3\binom j4B^2 .
+\end{equation}
+Indeed a value drawn $k\ge2$ times gives $\binom k2-1\le2\binom k3$ superfluous pairs, and the number of repeated values minus one is at most the number of disjoint pairs of pairs with distinct values. With $e=z^2/(1-z^2)$ the sums of $\gamma_jz^{j-1}$ times the three binomial expressions in~\eqref{eq:draws} are $c_z$, $\frac13Ku_ze(1+3e)$ and $\frac38Ku_ze^2(3+5e)$. In~\eqref{eq:two} the error in degree $j$ has the factor $\alpha r^{j-1}+\beta2^{1-j}-d^{j-1}\ge0$ for $j\ge3$, by $\rho<1$. So the error is a sum of divided differences of these functions. In~\eqref{eq:two'} the factor is at most $\beta2^{1-j}-\min(\beta2^{1-j},d^{j-1})$ for $j=3,5$ and at most $\beta2^{1-j}$ for $j\ge7$. The terms with $D$ are combined with the gain in~\eqref{eq:R1} before $D/B\le\sqrt C$ is used.
+
+\subsection{Weights and moments}\label{sec:mom}
+The sine integral for $h_z$ leads to the weight $z^{-1}e^{-y/(2z^2)}$. For a pair put
+\[
+ W(\xi)=\frac1\Delta\Bigl(\frac Lze^{-y/(2z^2)}-\frac1de^{-y/(2p)}\Bigr),\quad L=\frac{u_d}{u_z},
+\]
+where $z=\frac12$ for $T_g$ and all $r$, and $z=r$ for $T_f$, only for $\frac12<r\le.635$. For the single test $h_d$ in~\eqref{eq:two'}, only for $r\ge.635$, put $W=d^{-1}e^{-y/(2p)}$, $z=d$, $L=1$. All statements below are for these ranges. Let $I_k(q;W)=K\int_0^\infty\xi^ke^{qy/2}W\,d\xi$ for even $k$ and $qz^2<1$. With $A=1-qz^2$, for the single weight $I_k=\kappa(k-1)!!(z^2/A)^{k/2}A^{-1/2}$. For a pair let $E=1-qp$ and $\theta=(z^2-p)/\Delta$, which is $\frac{1+r}2$ or $\frac14$. Then
+\begin{equation}\label{eq:rec}
+\begin{aligned}
+ I_0&=\frac{\kappa(q-1)\theta}{AE(1-p)(LA^{-1/2}+E^{-1/2})},\\
+ I_k&=(k-1)\frac{z^2}AI_{k-2}+\kappa(k-1)!!\Bigl(\frac pE\Bigr)^{k/2-1}\frac\theta{AE^{3/2}} .
+\end{aligned}
+\end{equation}
+Factor $e^{-y/(2p)}$ out of $W$ and use $e^v\ge1+v$ for $v=\frac{\Delta\theta y}{2pz^2}$. Then
+\begin{equation}\label{eq:neg}
+ W_-\le e^{-y/(2p)}\bar H\pos{1-\frac y{\bar X}},\qquad\bar H=\frac\theta{dz(1-p)(z+dL)},\quad\bar X=\frac{2pz^3\bar H}{L\theta}\le.51 .
+\end{equation}
+As $e^{qy/2}e^{-y/(2p)}=e^{-Ey/(2p)}\le1$ if $E\ge0$, the moments of $W_-$ are then at most $\frac{2K\bar H\bar X^{(k+1)/2}}{(k+1)(k+3)}$. Adding this once or twice to~\eqref{eq:rec} bounds the moments of $W_+$ and of $\abs W$. The moments of $\abs W$ also satisfy
+\begin{equation}\label{eq:ratio}
+ I_{k+2}(q;\abs W)\le(k+4)\frac{z^2}AI_k(q;\abs W)\qquad(k\ge14,\ q\ge0) .
+\end{equation}
+For a pair the first Gaussian moment divided by the second is at least $L(1+\frac{\Delta\theta}{pA})^{k/2}$. Since $L\ge.85$ and $1-L\le.181\frac{\Delta\theta}{pA}$, the moment~\eqref{eq:rec} is at least $.4k\frac\theta{pA}$ times the second one, and the last term in~\eqref{eq:rec} for $k+2$ is at most $\frac{(k+1)p}{.4kE}I_k\le3\frac{z^2}AI_k$. The added moment of $W_-$ grows by at most $\bar X$.
+
+\subsection{Factors}\label{sec:fac}
+For $l=1$ and $l=m$ put $w=s_iy$ and
+\[
+ F_l(w)=e^{w/2}\Bigl(1-\frac{1-\cos\sqrt{lw}}l\Bigr),\qquad T_l(w)=e^{w/2}\sinc\sqrt{lw} .
+\]
+Expand $\sin(\xi U)$ and $\sin(\xi V)$ into products. For odd $j=\abs S$ the pure coefficient of $h_z$ is
+\begin{equation}\label{eq:coef}
+ (-1)^{(j-1)/2}K\prod_{i\in S}v_i\int_0^\infty\frac{e^{-y/(2z^2)}}z\xi^{j-1}G_S\,d\xi,\qquad G_S=\prod_{i\in S}T_l(s_iy)\prod_{i\notin S}F_l(s_iy),
+\end{equation}
+and $G_S=1$ gives $H_z$. With $W$ instead of the Gaussian weight one gets $-\fa/\Delta$, $-\fb/\Delta$ for the pairs and $\fa'$ for the single test, if $G_S$ is replaced by $G_S-1$. Every mask index replaces a factor $F_m(w)$ by $-e^{w/2}\sqrt{p(1-p)}(1-\cos\sqrt{mw})$.
+
+\begin{lemma}\label{lem:fac}
+Let $a=\frac{m-3}6$ and $b=.03+.15\pos{m-8}$.
+\begin{enumerate}
+\item For $0\le w\le1$: $0\le F_1\le1$, $1-F_1\le\frac{w^2}{12}+.035w^3\le.17w^2$, $1\le T_1\le e^{w/3}$ and $\frac w3\le T_1-F_1\le\frac w3e^{w/2}$.
+\item For all $w\ge0$: $F_m\ge1$, $\log F_m\le\min(\frac{mw^2}{24},\frac{aw^2}4+.0375w^3)$ and $T_m\le F_m$. For $mw\le9.8$: $0\le T_m\le1$, $1-T_m\le aw+.1w^2$ and
+\begin{equation}\label{eq:quot}
+ aw-bw^2\le1-\frac{T_m}{F_m}\le aw+.225w^2 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Differentiation gives $-F_1'=\frac12e^{w/2}(\sinc\sqrt w-\cos\sqrt w)\in[0,\frac w6e^{w/2}]$. Integrate with $e^{w/2}\le1+\frac w2+.15w^2$. The bounds of $T_1$ follow from $1-\frac w6\le\sinc\sqrt w\le e^{-w/6}$. For the lower bound of the difference use $\sinc\sqrt w-\cos\sqrt w\ge\frac w3-\frac{w^2}{30}$.
+
+(ii) We have $\sinc y\le\frac13(2+\cos y)$, by three derivatives of $y(2+\cos y)-3\sin y$ on $[0,\pi]$ and since $\frac1\pi<\frac13$ beyond. This is at most $1-p+p\cos y$. So $T_m\le F_m$ and $2(\log F_m)'=1-T_m/F_m\ge0$. The Taylor polynomial of the cosine gives the first bound for $\log F_m$, and integration of the upper bound~\eqref{eq:quot}, which holds for all $w$, gives the second. For $mw\ge60$ this bound is clear from $w>3$. The lower bound $1-T_m/F_m\ge aw-\frac{m^2w^2}{120}$ holds for all $w$ too: subtract $\sinc y\le1-\frac{y^2}6+\frac{y^4}{120}$ from $1-p+p\cos y\ge1-\frac w2$ at $y=\sqrt{mw}$, and divide by $1-p+p\cos y\in(0,1]$ if the result is positive. For $mw\le9.8<\pi^2$ the function $\sinc\sqrt{mw}$ is nonnegative and at most $e^{-mw/6}\le e^{-w/2}$, so $0\le T_m\le1$. The other bounds are polynomial inequalities in $mw$ and $p$ after Taylor bounds for the cosine, the sine and the exponential. They are checked by \code{factors.py} on twelve rectangles.
+\end{proof}
+
+\subsection{Norms}\label{sec:norms}
+Let $\norm{\cdot}_q$ be taken over a set $\mathcal J$ of odd degrees of the vector~\eqref{eq:coef} with weight $W$ and $G_S-1$ for $G_S$. For $q\ge1$ and $qz^2<1$,
+\begin{equation}\label{eq:pure}
+ \frac{\norm{\cdot}_q}{\sqrt B}\le\Bigl(\sum_{j\in\mathcal J}\frac{q^{j-1}}{j!}U_j^2\Bigr)^{1/2}+\mathcal T(q),\qquad\mathcal T(q)=\frac{2K}{\sqrt C\,y_0}\int_{\xi_0}^\infty\xi\abs We^{qy/2}\,d\xi,
+\end{equation}
+where $U_j^2=8A_j^2+\frac87E_j$ and
+\[
+\begin{array}{l@{\quad}l@{\quad}l}
+ l=1:&A_j=.17\sqrt C\,I_{j+3},&E_j=\frac19I_{j+1}(\tfrac43\sqrt C)^2\bigl[j\sqrt C\,\bar A^{j-1}+j(j-1)C\bar A^{\pos{j-2}}\bigr],\\[2pt]
+ l=m:&A_j=\frac{\sqrt Cm}{24}e^{mCy_0^2/24}I_{j+3},&E_j=\bigl(aI_{j+1}+.1\sqrt C\,I_{j+3}\bigr)^2\bigl[j\sqrt C+j(j-1)C\bigr].
+\end{array}
+\]
+Here $I_k(q)$ means $I_k(q;\abs W)$, $I_k=I_k(0)$ and $\bar A=1+\sqrt C(e^{2y_0\sqrt C/3}-1)$.
+
+\begin{proof}
+For $\xi\le R_0$ we have $\sqrt By\le\sqrt Cy_0$ and $By^2\le Cy_0^2$. With $a_S=\sum_Ss_i$, Lemma~\ref{lem:fac} gives $-.17By^2\le G_S-1\le\frac{a_Sy}3e^{a_Sy/3}$ for $l=1$ and $-(a+.1\sqrt Cy)a_Sy\le G_S-1\le\frac{mBy^2}{24}e^{mCy_0^2/24}$ for $l=m$. The weights $j!\prod_Ss_i$ come from $j$ independent draws, and all sequences may be admitted. Then $\E a_S^2=jD+j(j-1)B^2$. With the exponential, a draw that is not marked has mean at most $1+\sqrt B(e^{2y\sqrt B/3}-1)\le\bar A$ by the secant on $[0,\sqrt B]$, and marked ones have $s_i\le\sqrt B$. Use Minkowski's inequality for the integral in $\xi$ and $(A+\sqrt E)^2\le8A^2+\frac87E$. For $\xi\ge R_0$ the squared norm of the vector of products is at most $e^{qy}$, for both the actual and the reference part, since $1+(q-1)\sin^2\sqrt w$ and $1+(q-1)p\sin^2\sqrt{mw}$ are at most $1+(q-1)w$. Finally $1/\sqrt B\le y/(\sqrt Cy_0)$ there, and the integral starts at $\xi_0$ at least.
+\end{proof}
+For a pair and $\xi\ge\xi_0$ use $0\le W\le\frac Lze^{-y/(2z^2)}\min(\frac1\Delta,\frac{\theta y}{2pz^2})$ in the tails, here and below.
+
+\emph{Mixed part.} For the pair with $z=\frac12$ let $e=C(\frac m{24}+\frac18(1+\frac{m-1}\eta))$, $q=2\sqrt C\pos{\frac12-\frac m{12}}$ and $q'=1+\frac{1-p}r$. Then
+\begin{equation}\label{eq:mixed}
+ \frac{\norm{\fb_*}_{P^{-1}}}{\Delta\sqrt B}\le\frac12\Bigl(\frac{m-1}\eta\sum_{j\,\mathrm{odd}}\frac{2^{j-1}}{j!}\bigl[I_{j+1}(q)+eI_{j+5}(q)+1.6e^2I_{j+9}(q)\bigr]^2\Bigr)^{1/2}+\frac{\mathcal T(q')}{\sqrt2} .
+\end{equation}
+To see this mark one mask index and count sets with several of them more often. For $\xi\le R_0$ the marked factor is
+\[
+ e^{w/2}\sqrt{p(1-p)}\,\frac{mw}2\sinc^2\frac{\sqrt{mw}}2\le\tfrac12\sqrt{m-1}\,we^{w/2-mw/12}\le\tfrac12\sqrt{m-1}\,we^{qy/2} ,
+\]
+by $\sinc^2y\le e^{-y^2/3}$ and $s_i\le\sqrt C$. For any other coordinate put $b_0=p(1-\cos\sqrt{mw})$. The square of the constant factor and that of the mask factor with weight $\frac1\eta$ have the sum $e^w[1-2b_0+(1+\frac{m-1}\eta)b_0^2]$. By $\frac w2-\frac{mw^2}{24}\le b_0\le\frac w2$ this is at most $\exp[(\frac m{12}+\frac14(1+\frac{m-1}\eta))w^2]$. The sign factors are at most $1$. Take roots. So the rest costs at most $e^{(B/C)ey^2}\le1+ey^2+1.6e^2y^4$, because $ey_0^2\le2.46$. The marks give $\sum s_i^2=B$. In the tail the squared norm of one coordinate is at most $e^w[1+p\sin^2\sqrt{mw}+\frac{p(1-p)}r(1-\cos\sqrt{mw})^2]\le e^{q'w}$, by $\sin^2y+(1-\cos y)^2\le y^2$ and $\frac{1-p}r\ge1$.
+
+The sums in~\eqref{eq:pure} and~\eqref{eq:mixed} are computed up to $j=25$ and $j=17$. By~\eqref{eq:ratio} the quotient of the terms for $j+2$ and $j$ is at most
+\[
+ \Bigl(\frac{qz^2\bar A}{1-\frac43\sqrt Cz^2}\Bigr)^2\frac{(j+7)^2}{j(j-1)}\ \ (l=1),\quad(qz^2)^2\frac{(j+7)^2}{j(j-1)}\ \ (l=m),\quad\Bigl(\frac{2z^2}{1-qz^2}\Bigr)^2\frac{(j+13)^2}{(j+1)(j+2)}
+\]
+in~\eqref{eq:pure} and in~\eqref{eq:mixed}. For~\eqref{eq:pure} this uses $(j+2)(j+1)$ over $j(j-1)$ as a bound for the growth of the brackets in $E_j$. These quotients decrease in $j$, and \code{dual.py} checks that they are at most $\frac78$ at $j=27$ and $\frac34$ at $j=19$. So the remainders, with their first term, are at most $8$ and $4$ times the terms at $27$ and at $19$.
+
+\emph{Use.} In~\eqref{eq:sq} take the pair with $z=r$ and $l=1$, at $q=\frac1r$ for $\fa_+$ and in degree one, and at $q=\max(1,\frac\tau{r^2})$, with the factor $\min(1,\frac\tau{r^2})$, for $\mathsf a^\circ$. In~\eqref{eq:sq'} take the single test with $l=1$ at $q=\frac1\tau$. In both take the pair with $z=\frac12$ and $l=m$ at $q=2$ for $\fb_0$. For $\omega$ in~\eqref{eq:sq'} we use
+\begin{equation}\label{eq:omega}
+ \omega\le\frac{\tau\kappa u_r^3}3\bigl(\sqrt C+3Cr^2u_r^2\bigr)^{1/2}\sqrt B .
+\end{equation}
+\begin{proof}[Proof of~\eqref{eq:omega}]
+As $\tau\le r^2$ for $r\ge.635$, $\omega\le\frac\tau{r^2}\norm{h_r(U)-H_r}_1$. Without the factor $e^{y/2}$ the products in~\eqref{eq:coef} are those of the vectors $\mathsf x=(\cos t,\sin t)$ and $\mathsf y=e^{-t^2/2}(1,t)$ at $t=\xi v_i$, of norm at most one. We have $\abs{\mathsf x-\mathsf y}\le\frac{\abs t^3}3$ from the derivative of $e^{-\ii t-t^2/2}(1+\ii t)$. The numbers $a_1=\ip{\mathsf x-\mathsf y}{\mathsf x}$ and $a_2=\ip{\mathsf x-\mathsf y}{\mathsf y}$ satisfy $a_1+a_2=1-\abs{\mathsf y}^2\ge0$ and $a_1-a_2=\abs{\mathsf x-\mathsf y}^2\ge0$. Hence $\abs{a_2}\le a_1=\int_0^{\abs t}s^2e^{-s^2/2}\sin s\,ds\le\frac{t^4}4$. In the square of the telescoped difference of the tensor products the diagonal terms are at most $\frac{t_i^6}9$, and a product of two different terms contains one inner product of each of two coordinates and is at most $\frac{t_i^4t_k^4}{16}$. So the squared norm is at most $\frac{D\xi^6}9+\frac{B^2\xi^8}{16}\le\frac19(D\xi^6+B^2\xi^8)$. Integrate its root against $\frac K{r\xi}e^{-y/(2r^2u_r^2)}$ and use Jensen's inequality for the density proportional to $\xi^2e^{-y/(2r^2u_r^2)}$.
+\end{proof}
+
+\subsection{Pairings with the reference vector}\label{sec:pair}
+For functions $\mathsf h$ on sets put
+\[
+ \cA\mathsf h=\sum_{j\,\mathrm{odd}}\frac{\xi^{j-1}}{j(j-1)!!}\E_j[\one_{\rm distinct}\mathsf h(S)],\qquad F_0=\sum_{j\,\mathrm{odd}}\frac{\xi^{j-1}}{j(j-1)!!},\qquad\bar N=e^{y/2},
+\]
+where $\E_j$ is the mean over $j$ independent draws. By~\eqref{eq:coef} the pairing of $H$ with a vector of weight $W$ is $\kappa K\int W\cA(G_S-1)\,d\xi$. Without the indicator the sums with the additional factors $j$ and $j(j-1)$ are $\bar N$ and $y\bar N$, and with $j(j-1)(j-2)$ one gets at most $(y+y^2)\bar N$. Also $F_0=\int_0^1e^{yu^2/2}du\le\min(\bar N,\bar N/(\kappa\xi))$. In $\cA a_S$ mark the draw that gives $s_i$. It coincides with another draw at the cost $D$ per draw, and two other draws coincide at the cost $B^2$ per pair. Hence, by~\eqref{eq:draws} and this count,
+\begin{equation}\label{eq:marks}
+ F_0-\tfrac12By\bar N\le\cA1\le F_0,\qquad B\bar N\Bigl(1-\frac DBy-\frac B2(y+y^2)\Bigr)\le\cA a_S\le B\bar N .
+\end{equation}
+Let $B\bar NR_l$ be the error $\cA(G_S-1)-(l-3)B(\frac{y^2}{24}F_0-\frac y6\bar N)$. The signed terms integrate to those of Proposition~\ref{prop:signed}.
+
+\begin{lemma}\label{lem:R}
+For $\xi\le R_0$, with $a,b$ from Lemma~\ref{lem:fac},
+\begin{align}
+ -R_1&\le\sqrt C\bigl(.035y^3+\tfrac13y^2\bigr)+\tfrac C6(y^2+y^3)+\tfrac{.17}3Cy^3,\notag\\
+ R_1&\le C\Bigl(.126y^3+\frac{y^4}{288}\Bigr)-\frac DB\cdot\frac{1-\sqrt C}6\Bigl(y^2-\frac{(1-\sqrt C)\sqrt C}4y^3\Bigr),\label{eq:R1}\\
+ R_m&\le(a+b)\sqrt Cy^2+\frac{aC}2(y^2+y^3)+\frac{m^2C}{72}y^3+.0375\sqrt Cy^3+.56\frac{m^2C}{576}y^4,\notag\\
+ -R_m&\le.225(1.002)\sqrt Cy^2+.002ay+\tfrac a4y^2\qquad(y\le.51).\notag
+\end{align}
+For $\xi\ge R_0$ we have $\abs{R_l}\le\frac{2.51\xi^3}{Cy_0^2}+\frac{\abs{l-3}}6(y+\frac{y^2}4)$.
+\end{lemma}
+\begin{proof}
+\emph{The first bound.} $G_S\ge\prod_iF_1+\sum_{i\in S}(T_1-F_1)\prod_{k\ne i}F_1$. The first product is at least $1-\frac{By^2}{12}-.035Dy^3$, and the others are at least $1-.17By^2$. Use $T_1-F_1\ge\frac w3$ and~\eqref{eq:marks}.
+
+\emph{The second bound.} $\prod_iF_1\le e^{-By^2/12}$ by $\log\cos t\le-\frac{t^2}2-\frac{t^4}{12}$. With~\eqref{eq:marks} this costs $\frac{Cy^4}{288}+\frac{Cy^3}{24}$. For $T_i\ge F_i\ge0$ one has
+\[
+ \prod_{i\in S}T_i-\prod_{i\in S}F_i\le\frac12\sum_{i\in S}(T_i-F_i)\Bigl(\prod_{k\in S\setminus i}F_k+\prod_{k\in S\setminus i}T_k\Bigr),
+\]
+because in the expansion in $T_i-F_i$ a product of $k\ge2$ differences has coefficient $\frac k2\ge1$ on the right. Drop the factors outside $S$. Mark $i$ and admit all draws different from $i$ in the other places. Each has total mass at most $1-s_i$ with the factors $F_k$, and at most $1-s_i+.396By$ with the factors $T_k\le e^{ys_k/3}$. Summing over $j$ gives
+\[
+ \frac y3\sum_is_i^2e^{ys_i/2}e^{(1-s_i+.396\theta By)^2y/2}\le\bar N\frac y3e^{.403\theta By^2}\sum_is_i^2e^{-(1-\sqrt C)ys_i/2}\qquad(\theta=0,1).
+\]
+Use $\frac12(1+e^{y})\le1+.615y$ for $y\le.4$ in the error and $e^{-y}\le1-y+\frac{y^2}2$ in the main term, and $\frac1{24}+\frac{.615(.403)}3<.126$.
+
+\emph{The sparse sum.} Let $P=\prod_iF_m$ and $l_i=1-T_m/F_m\in[0,\frac{ms_iy}6]$, so $G_S=P\prod_S(1-l_i)$. For the upper bound replace $P$ by $1$ in the negative part $P[\prod_S(1-l_i)-1]$, and take two terms of the expansion of the product. By~\eqref{eq:quot} and~\eqref{eq:marks} this gives the terms with $a+b$, $a$ and $\frac{m^2}{72}$. Finally $P-1\le\frac{aBy^2}4+.0375Dy^3+.56(\frac{mBy^2}{24})^2$ as $\log P<.273$. For $y\le.51$ use $1\le P\le1.002$ and the union bound.
+
+\emph{Large $\xi$.} By $j!/(j(j-1)!!)=(j-2)!!$ the number $\kappa\xi\bar N^{-1}\cA G_S$ is the pairing of $H$ with the pure coefficients of $\sin(\xi U)$ or of $\sin(\xi V)$, a vector of norm at most $1$. And $\norm H_1^2=\sum\gamma_jP_j\le\sum\gamma_j=G(1)=1$, by $z\to1$ in~\eqref{eq:gam}. So $\abs{\cA G_S}\le\bar N/(\kappa\xi)$. The same bound holds for $F_0\ge\cA1$. Now use $\frac1B\le\frac{\xi^4}{Cy_0^2}$ and $\frac2\kappa<2.51$.
+\end{proof}
+For pairs an upper bound of $\kappa K\int W\bar NR_l$ is needed, for the single test one of $-\kappa K\int W\bar NR_1/\Delta$. Use the positive parts of $W$ with the upper bounds of $R_l$ and the negative part, which lives on $y\le.51$, with those of $-R_l$, and the moments $I_k(1;\cdot)$. The term with $-y^2D/B$ is multiplied by the signed fourth moment, a lower bound for that of $W_+$. To extend it to all $\xi$ add $\frac{\sqrt C}6y^2$ in the tail. The tails $\xi\ge\xi_0$ are elementary.
+
+\subsection{Scalar terms}\label{sec:scalar}
+We bound the errors in $\delta\chi_z$ by~\eqref{eq:chi}. In a pair the common factor is $K\kappa u_d$, and the multiplier is $g_0(\xi/\sigma_z)-g_0(\xi/\sigma_d)$. By $\abs{y^3g_0'}\le4.5$ it is at most $2.25(\sigma_z^2-\sigma_d^2)\xi^{-2}$ in absolute value, with
+\[
+ \frac{\sigma_z^2-\sigma_d^2}\Delta=\frac1{3(1-p)}\quad(z=\tfrac12),\qquad\frac{\sigma_z^2-\sigma_d^2}\Delta=\frac{1+r}{2(1-p)(1-r^2)}\quad(z=r) .
+\]
+For the single test $\abs{g_0(\xi/\sigma_d)}\le3\sigma_d^2\xi^{-2}$.
+
+\emph{Ordinary sum.} By Lemma~\ref{lem:cos}(i),(iv) the error divided by $\Delta B$ is at most
+\begin{equation}\label{eq:scU}
+ K\kappa u_d\Bigl[\frac1\kappa\Bigl(.035\sqrt C+\frac{3C}{288}\Bigr)+.144C+.00002\Bigr]\cdot
+ \begin{cases}2.25\,\dfrac{1+r}{2(1-p)(1-r^2)}&\text{in }\eqref{eq:two},\\[6pt]\dfrac{3p}{(1-p)\Delta}&\text{in }\eqref{eq:two'}.\end{cases}
+\end{equation}
+The moments are $K\int\xi^2N=\kappa$ and $K\int\xi^4N=3\kappa$, and $\mathcal F(C)\le.144C+.00002$ for $C\le.005$.
+
+\emph{Sparse sum.} By Lemma~\ref{lem:fac} and since $\log(\Psi/N)=\sum\log F_m(s_i\xi^2)$, this logarithm lies between $\frac{(m-3)B\xi^4}{24}-\frac{m^2D\xi^6}{720}$ and $\frac{(m-3)B\xi^4}{24}+.0375D\xi^6$, and between $0$ and $\frac{mB\xi^4}{24}$. The lower bound follows by integration from the global lower bound of $1-T_m/F_m$ in the proof of Lemma~\ref{lem:fac}. So up to $l_0=\sqrt{3.6/(mB)}$
+\[
+ \Bigl|\Psi-N-\frac{(m-3)B\xi^4}{24}N\Bigr|\le\max\Bigl(\frac{m^2}{720},.0375\Bigr)D\xi^6N+\frac{m^2B^2\xi^8}{1152}e^{-.35\xi^2} .
+\]
+Beyond $l_0$ the integral of the left side divided by $B\xi^4$ is at most $.03m^2C+.0001$. For the terms with $N$, and for $\Psi\le e^{-\xi^2/8}$ up to $t_0=3/\sqrt{mB}$, use $l_0^2>109$. For $\xi\ge t_0$, $1/(B\xi^4)\le m/(9\xi^2)$, and by $1-\cos y\ge\frac2{\pi^2}\dist(y,2\pi\mathbb Z)^2$ and convexity $\Psi$ is at most the mean, with weights $s_i$, of $\exp[-\frac2{\pi^2}\dist(\xi,t_i\mathbb Z)^2]$ with $t_i=2\pi/(\sqrt m\abs{v_i})$. As in Lemma~\ref{lem:cos}(iv) the nonzero centers contribute $\frac m9\sqrt{\frac{\pi^3}2}\cdot\frac43\cdot\frac{mB}{24}<.03m^2C$. The error of the sparse terms divided by $\Delta B$ is therefore at most
+\begin{equation}\label{eq:scV}
+ \frac{2.25K\kappa u_d}{3(1-p)}\Bigl[\frac1\kappa\Bigl(\max\Bigl(\frac{m^2}{720},.0375\Bigr)\sqrt C+\frac{3m^2C}{1152(.7)^{5/2}}\Bigr)+.03m^2C+.0001\Bigr].
+\end{equation}
+
+\subsection{The balance}\label{sec:balance}
+All bounds are now elementary functions of $r$, for each row of Table~\ref{tab:rows}. The program \code{dual.py} subtracts from $\frac{Ku_dm}{24}$ the bounds for the mixed part, the other squares (with $\kappa u_dc/\Delta$ for $r\ge.635$), the two pairings, the scalar terms and the repeated indices, all divided by $\Delta B$, in interval arithmetic. For the third term in~\eqref{eq:sq} it uses
+\[
+ \frac{1-\rho}\Delta=\frac{\frac{20}3+4\Delta+4\Delta^2+\frac43\Delta^3}{(1+\Delta)^4(1+\rho)} .
+\]
+Table~\ref{tab:gap} gives lower bounds for what is left. They are positive, so~\eqref{eq:two} or~\eqref{eq:two'} gives $0<0$, because $B>0$. This contradicts failure. So there is none for $\frac12<r\le\frac9{10}$, and with Section~\ref{sec:finite}, \eqref{eq:half} and~\cite{Wide} this proves Theorem~\ref{thm:every}.\qed
+\begin{table}[ht]\small
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}\toprule
+$r$&intervals&left&$r$&intervals&left\\ \midrule
+$.500$ to $.600$&20&4170&$.800$ to $.830$&3&11415\\
+$.600$ to $.635$&9&5799&$.830$ to $.850$&2&10222\\
+$.635$ to $.650$&5&5749&$.850$ to $.875$&3&7468\\
+$.650$ to $.707$&12&6843&$.875$ to $.890$&2&7513\\
+$.707$ to $.750$&5&10140&$.890$ to $.900$&2&16430\\
+$.750$ to $.800$&5&14136&&&\\ \bottomrule
+\end{tabular}
+\par\medskip
+\caption{The number of intervals of $r$ and lower bounds for the remaining amount divided by $\Delta B$, in units of $10^{-6}$, computed by \code{dual.py}. The proof needs only that they are positive. The formal proof has the bound $.001$ in all rows.}\label{tab:gap}
+\end{table}

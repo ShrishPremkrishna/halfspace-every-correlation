@@ -1,0 +1,10 @@
+verified : comparison
+infimum_verified : infimum
+condorcet_verified : condorcet
+condorcetSharp_verified : condorcetSharp
+'EveryCorrelation.firstTwoLevels_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.firstFourLevels_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.infimum_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.condorcet_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryCorrelation.condorcetSharp_verified' depends on axioms: [propext, Classical.choice, Quot.sound]

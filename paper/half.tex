@@ -1,0 +1,119 @@
+\section{Below one half: a remainder and an interpolation}\label{sec:half}
+In Sections~\ref{sec:half} to~\ref{sec:finite} we prove that there is no failure at $r<\frac12$. The dimension plays no role, and $n$ denotes an even \emph{cutoff} for the degrees. Put
+\[
+ J=J_{1/2}=\tfrac23,\qquad b=\sqrt B,\qquad\lambda=D/b^3\in[b,1],\qquad F=f-H .
+\]
+Then $s_i\le b$. The \emph{excess} of the degree $j$ and of $S_z$ are
+\[
+ \varepsilon_j=W_j(f)-\gamma_j,\qquad\varepsilon(z)=\frac{S_z(f)}z-J_z=\sum_{j\,\mathrm{odd}}z^{j-1}\varepsilon_j\qquad(0<z\le1).
+\]
+So failure at $r$ means $\varepsilon(r)\le0$, and $\varepsilon(1)=0$. By~\eqref{eq:one}, $\varepsilon_1\ge0$ and $\varepsilon_1+\varepsilon_3\ge0$.
+
+\subsection{The remainder at one half}
+Let
+\[
+ \mathcal L(b)=\begin{cases}.057\,B&(b<.002),\\ (.074-.14\pos{b-.13})B&(.002\le b\le.28),\\ .00274&(b>.28).\end{cases}
+\]
+\begin{theorem}\label{thm:tilt}
+$\varepsilon(\frac12)>\mathcal L(b)$. At $b=.002$ and $b=.28$ this holds with the larger of the two adjacent values.
+\end{theorem}
+\begin{proof}
+Write $\varepsilon=\varepsilon(\frac12)$. Use Section~\ref{sec:reveal} with $r=\frac12$, so $p=\frac14$, $d=\frac12$, $\eta=\frac13$, $Y_i=2X_i\one_{i\in I}$ and $Z_i=(4\one_{i\in I}-1)/\sqrt3$. In the inner product with weights $2^{1-j}3^{-k}$, whose norm is $\norm\cdot_P$, Lemma~\ref{lem:three} gives
+\[
+ \norm f_P^2=J+\varepsilon,\quad\ip fg_P=\ip{Cf}g=J-\tfrac\varepsilon2,\quad\norm g_P^2\le J,\quad\text{hence}\quad\norm{f-g}_P^2\le2\varepsilon,\quad\ip f{f-g}_P=\tfrac{3\varepsilon}2 .
+\]
+
+\emph{The test.} Let $a_i=s_i/(2b)\in[0,\frac12]$, let $c=.045$ for $.002\le b\le.28$ and $c=0$ otherwise, and put
+\[
+ \mathcal T=(V-cV^3)\prod_i\ell_i,\qquad\ell_i=1+a_iZ_i/\sqrt3 .
+\]
+The product is the density under which $i$ is revealed with probability $p_i=(1+a_i)/4$, independently. Let $\ip f{\mathcal T}$ and $\ip g{\mathcal T}$ be the sums of products of coefficients, without weights, and $\mathsf N=\sum2^{j-1}3^k\mathcal T_{S,T}^2$. If $\ip f{\mathcal T}\ge\mathsf F>0$ and $\ip g{\mathcal T}\le\mathsf G$, subtract from the dual vector of $\mathcal T$ its projection on $f$ and apply the Cauchy--Schwarz inequality to the rest. For $\varepsilon\le\mathcal L$ and $Q=J+\mathcal L$ this gives
+\begin{equation}\label{eq:gate}
+ \mathsf F\Bigl(1-\frac{3\mathcal L}{2Q}\Bigr)-\mathsf G\le\sqrt{2\mathcal L\Bigl(\mathsf N-\frac{\mathsf F^2}Q\Bigr)}\,,
+\end{equation}
+because both sides change in the right direction when $\varepsilon$ is raised to $\mathcal L$. We compute $\mathsf F,\mathsf G,\mathsf N$ and show that~\eqref{eq:gate} is false.
+
+\emph{The pairing with $f$.} Let $L=1+\frac b2$, $m_2=\sum s_i(1+a_i)^2$ and $W=\sum v_i(1+a_i)X_i$. Averaging over the other coordinates, the pure linear coefficients of $\mathcal T$ are $v_i(1+a_i)(1-3cL-cs_i(1-3a_i))$ and the pure cubic ones $-6c\prod_{S}v_i(1+a_i)$. The linear coefficients of $W^3$ are $v_i(1+a_i)(3m_2-2s_i(1+a_i)^2)$. So
+\[
+ \ip f{\mathcal T}=x\Bigl\{L+c\Bigl(3L(m_2-L)-\sum s_i^2\bigl[(1+a_i)(1-3a_i)+2(1+a_i)^3\bigr]\Bigr)\Bigr\}-c\,\E fW^3 .
+\]
+The brace is positive, since $m_2\ge L$ and the square bracket is at most $8$. For $b\le.28$ we have $1+b\le m_2\le1+1.25b$. The largest squared coefficient of $W/\sqrt{m_2}$ is at most $2.25b/(1+b)<.493$, and its fourth sum is less than $.244$. Since $\frac12-(6j_0(.493)-\frac2{15})(.493)-j_2(.493)(.244)>.28\sqrt{1.35}$, Lemma~\ref{lem:abs3} gives
+\[
+ \E\abs W^3/\kappa\le2m_2^{3/2}-.28\sum s_i^2(1+a_i)^4 .
+\]
+With $x\ge\kappa$ we may take
+\[
+ \mathsf F=\kappa\Bigl\{L+c\Bigl(3L(m_2-L)-\sum s_i^2\bigl[(1+a_i)(1-3a_i)+2(1+a_i)^3-.28(1+a_i)^4\bigr]-2m_2^{3/2}\Bigr)\Bigr\} .
+\]
+
+\emph{The pairing with $g$.} It is at most $\E\abs{V-cV^3}\prod\ell_i$, that is $\E(\abs V-c\abs V^3)+2\E\pos{c\abs V^3-\abs V}$ under the tilted law. For $\frac14\le p\le\frac38$ and all $z$
+\begin{equation}\label{eq:char}
+ \frac1p\log(1-p+p\cos z)\ge-\frac{z^2}2-\frac{\pos{3p-1}z^4}{24} .
+\end{equation}
+In fact the left side is decreasing and concave in $p$, so $p=\frac13$ and $p=\frac38$ suffice. For $z\ge4$ it is at least $-\frac83\log4>-4$. For $z\le4$ the derivative of the difference has the sign of a power series, whose truncation is checked in Bernstein form by \code{tilt.py}. Now $\log(1-p_i+p_i\cos2tv_i)$ and $e^x\ge1+x$ give a lower bound for the characteristic function of $V$, and by~\eqref{eq:abs} and its analogue for $\abs y^3$ the first part is at most $\kappa$ times
+\[
+ \sqrt L(1-2cL)+\frac{1+6cL}{24L^{3/2}}\sum s_i^2(1+a_i)\pos{3a_i-1} .
+\]
+For the second part put $\abs V=c^{-1/2}+y\sqrt c$. The integrand is $2\sqrt c(2y+3cy^2+c^2y^3)$. Use $y^je^{-y}\le(j/e)^j$, $e^y\le2e^{-1/c}\cosh(V/\sqrt c)$ and $1-p_i+p_i\cosh z\le\exp(p_iz^2/2+z^4/384)$, which holds coefficientwise. So we may take
+\[
+ \mathsf G=\kappa(\text{the last display})+4\sqrt c\,(.7358+1.6241c+1.3443c^2)\,e^{(L-2)/(2c)+B/(24c^2)},
+\]
+without the last term if $c=0$.
+
+\emph{The dual norm.} In one coordinate the squared weights of $1,Z_i$ are $1,3$. The vector $Y_i^2\ell_i=(1+a_i)(1+\sqrt3Z_i)$ is $A_i\ell_i$ plus an orthogonal vector of squared length $E_i\norm{\ell_i}^2$, where $\norm{\ell_i}^2=1+a_i^2$. Put
+\[
+\begin{gathered}
+ w=\frac{(1+a)^2}{1+a^2},\quad A=\frac{(1+a)(1+3a)}{1+a^2},\quad k=4-3A,\quad E=\Bigl(\frac{(3-a)(1+a)}{1+a^2}\Bigr)^2,\\
+ X=1+\frac b{1+a^2},\qquad\theta=1-3c\Bigl(1+\frac{b(2+a)}{1+a^2}\Bigr)
+\end{gathered}
+\]
+as functions of $z=s_i/b=2a$, and let $\langle\,\cdot\,\rangle$ be the mean over $i$ with weights $s_i^2/B$. Then $\langle X\rangle=\sum s_iw_i$ and $\langle\theta\rangle=1-3c\sum s_iA_i$. A single sign at $i$ contributes $s_iw_i\{(\langle\theta\rangle-cs_ik_i)^2+9c^2(B\langle E\rangle-s_i^2E_i)\}$, and three signs contribute $144c^2$ times the third elementary symmetric function of the numbers $s_iw_i$. With $\mathsf P=\prod(1+a_i^2)$ this is
+\[
+\begin{aligned}
+ \mathsf N/\mathsf P={}&\langle X\rangle\langle\theta\rangle^2-2cB\langle\theta\rangle\langle wk\rangle+9c^2B\langle E\rangle\langle X\rangle+c^2b^3\langle wz(k^2-9E)\rangle\\
+ &+24c^2(\langle X\rangle^3-3B\langle X\rangle\langle w^2\rangle+2b^3\langle zw^3\rangle).
+\end{aligned}
+\]
+
+\emph{An affine bound.} Let $X_l=1+\frac{4b}5$, $X_u=1+b$, $\theta_u=1-3c(1+2b)$, $\theta_l=\theta_u-\frac{3cb}8$ and $L_0=X_l\theta_l^2-4c\theta_uB$. Then $X\in[X_l,X_u]$, $\theta\in[\theta_l,\theta_u]$, and $wk\le2$, so $\mathsf N/\mathsf P\ge L_0>0$. By $\log(1+y)\le y-.4y^2$ on $[0,\frac14]$ we have $\mathsf P\le e^{1/4}(1-\langle z^2\rangle/41)$. Hence $\mathsf N\le\langle\mathsf N_z\rangle$, where for $\beta=\langle\theta\rangle$
+\[
+\begin{aligned}
+ e^{-1/4}\mathsf N_z={}&X_u\theta^2+(X-X_u)\theta_l^2-2cB\beta wk+9c^2BEX_u+c^2b^3wz(k^2-9E)\\
+ &+24c^2(X^3-3BX_lw^2+2b^3zw^3)-L_0z^2/41 .
+\end{aligned}
+\]
+Likewise $\mathsf F\ge\langle\mathsf F_z\rangle$ and $\mathsf G=\langle\mathsf G_z\rangle$, if in $\mathsf F$ we replace $m_2$ by $L+\frac b2(1+a)$ and each sum $\sum s_i^2h(a_i)$ by $Bh(a)$. Let $F_*=\kappa L(1-2c\sqrt L)$, $R_*=.26-.15b$ and $\varrho=\mathcal L/B$. The program \code{tilt.py} checks $\mathsf F_z>0$ and
+\begin{equation}\label{eq:tiltcheck}
+ \frac{\mathsf F_z-\mathsf G_z}b-\frac{3\varrho b\,\mathsf F_z}{2Q}>\sqrt{\frac\varrho{2R_*}}\Bigl(\mathsf N_z-\frac{2\mathsf F_zF_*-F_*^2}Q+R_*\Bigr)
+\end{equation}
+for $0\le z\le1$ and $\theta_l\le\beta\le\theta_u$, with $1$, $6714$ and $20$ rectangles in $(b,z)$ for the three ranges of $b$. For $b\to0$ the first quotient is evaluated after dividing by $b$ algebraically. Take the mean over $z$. As $\mathsf F^2\ge2\mathsf FF_*-F_*^2$ and $\sqrt y\le(y+R_*)/(2\sqrt{R_*})$, the strict opposite of~\eqref{eq:gate} follows.
+\end{proof}
+
+\subsection{The interpolation}
+For even $n\ge6$ and $\frac12<q\le1$ put
+\[
+ \omega=(2q)^{-n},\quad\beta_j=1-(2q)^{j-1-n},\quad R_n(q,y)=\omega y+\sum_{j>n}(\omega q^{j-1}-2^{1-j})\gamma_j,
+\]
+and $\beta_j^*=\beta_j/\beta_7$ for $7\le j<n$, $\beta^*_j=0$ for $j=3,5$.
+
+\begin{lemma}\label{lem:secant}
+Suppose failure at some $r<\frac12$, and let $\bar\varepsilon\ge\max(0,\varepsilon(q))$. Then
+\[
+ \varepsilon(\tfrac12)\le R_n(q,\bar\varepsilon)+\beta_7\max_\theta P_n(\theta),\qquad P_n(\theta)=\sum_{7\le j<n}2^{1-j}\theta_j\varepsilon_j,
+\]
+where the maximum is over $0\le\theta_j\le\beta_j^*$ and is zero for $n=6$. In particular $\varepsilon(\frac12)\le R_6(1,0)<.00274$.
+\end{lemma}
+\begin{proof}
+Let $\Lambda=(2^{4-n}-r^{n-4})/(q^{n-4}-r^{n-4})$. In
+\[
+ \varepsilon(\tfrac12)-\Lambda(2q)^{-4}\varepsilon(q)-(1-\Lambda)(2r)^{-4}\varepsilon(r)
+\]
+the coefficient of $\varepsilon_j$ is $\frac1{16}$ times the value of $y^{(j-5)/(n-4)}$ at $y=2^{4-n}$ minus its linear interpolation between $y=r^{n-4}$ and $y=q^{n-4}$. It is zero for $j=5$ and $j=n+1$, positive between them by concavity, and negative for $j>n+1$ and for $j=1,3$ by convexity. With $\alpha=2/(n-4)$ the function $y^{-\alpha}-y^{-2\alpha}$ is concave on $(0,1]$, so the coefficient of $\varepsilon_1$ is at most that of $\varepsilon_3$. As $\varepsilon_1\ge0$ and $\varepsilon_1+\varepsilon_3\ge0$, these two terms together are at most zero.
+
+For $j>5$ the interpolation error grows in absolute value when the left end moves to $0$, since a shorter chord lies nearer to the function. With left end $0$ the coefficient is $2^{1-j}-\omega q^{j-1}=2^{1-j}\beta_j$. Use $\varepsilon_j\le\pos{\varepsilon_j}$ for $7\le j<n$ and $-\varepsilon_j\le\gamma_j$ for $j>n$. Finally $0<\Lambda(2q)^{-4}\le\omega$ and $\varepsilon(r)\le0$.
+\end{proof}
+
+The second bound in~\eqref{eq:one} enters only here. By Theorem~\ref{thm:tilt} failure forces $b<.28$. It remains to show, for each $b<.28$ and one choice of $q,n,\bar\varepsilon$,
+\begin{equation}\label{eq:goal}
+ R_n(q,\bar\varepsilon)+\beta_7P_n(\theta)\le\mathcal L(b)\qquad(0\le\theta_j\le\beta_j^*).
+\end{equation}

@@ -1,0 +1,135 @@
+\section{Small fourth sums}\label{sec:small}
+Let $0<b\le.02$. Take $q=1$ and $\bar\varepsilon=0$ in Lemma~\ref{lem:secant}. Let $h_0\ge0$ be an integer with $.01\le2^{h_0}b\le.02$ and $n=20+2h_0$, so $nb\le.4$ and the cutoff grows as $b\to0$. Take $\rho=1.16$, $\nu=200$ and $\varpi=2.27b$. The constants in this section are checked by \code{small.py}.
+
+\begin{lemma}\label{lem:sint}
+In Proposition~\ref{prop:levels} one may take $m_0=.24$, $\Gamma_0=1.4$, $T=.0001$ and
+\begin{equation}\label{eq:eS}
+ 1+e_S=\frac\kappa{(k-2)!!}\int_0^{1/\sqrt b}t^{k-1}N(t)\,\mathsf k(\varpi t)C_S(t^2)\,dt\qquad(k=\abs S).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By $\kappa=K\int(1-N)t^{-2}dt$, the excess $\E\mathcal M(U)-\kappa$ is $K\int(N-\mathsf k\Pi)t^{-2}dt$. The factor $1-\mathsf k$ costs at most $\kappa\varpi^2/24$, and~\eqref{eq:cos} costs $\kappa(\frac B{12}+.105D)$, where for $\mu t\ge\frac\pi2$ it covers $N$ alone. The product remains for $t\ge R=1/\sqrt b\le\pi/(2\mu)$, and $\abs\Pi\le e^{-\mu(t)/2}$. By~\eqref{eq:damp}, $\mu(t)\ge.91t^2$ for $t\le.5/b$ and $\mu(t)\ge(.31/b)^2$ from there to $2\pi/\varpi<3/b$. Hence
+\begin{align*}
+ \Gamma&\le(2\pi(.09)(.91))^{-1/2}+\tfrac3{\pi b}e^{-.09(.31)^2/(2b^2)},\\
+ m_0&\ge\kappa\bigl(\tfrac{2.27^2}{24}+\tfrac1{12}+.105b\bigr)+\tfrac K{B}\bigl(\tfrac{b^{3/2}}{.91}e^{-.455/b}+3e^{-(.31)^2/(2b^2)}\bigr)
+\end{align*}
+suffice. The coefficients of $\mathcal M'(U)$ are
+\begin{equation}\label{eq:VS}
+ \mathcal V_S=(-1)^{(k-1)/2}K\int_0^{2\pi/\varpi}\mathsf k(\varpi t)\prod_{i\in S}\sin(tv_i)\prod_{i\notin S}\cos(tv_i)\,\frac{dt}t .
+\end{equation}
+With $N(t)t^k\prod_Sv_i$ for the products, $1$ for $\mathsf k$ and $\infty$ for the limit this is $H_S$. So $\mathcal V^0$ with~\eqref{eq:eS} is the part of the integral~\eqref{eq:VS} up to $R$. In the norm with weights $2^{1-k}$ the vector of products has norm at most $\sqrt2\prod(1-\frac12\sin^2tv_i)^{1/2}\le\sqrt2e^{-\mu(t)/4}$. So
+\[
+ T\le\frac{\sqrt2K}b\Bigl(\frac b{.455}e^{-.2275/b}+\frac3be^{-(.31)^2/(4b^2)}\Bigr).
+\]
+All these bounds increase with $b$, and at $b=.02$ they are below the stated values.
+\end{proof}
+
+\begin{lemma}\label{lem:scoef}
+Let $1\le k<n$ and $r_k^2=kb+k(k-1)b^2$, and for $\abs S=k$ let $a=\sum_{i\in S}s_i$, $a'=\sum_{i\in S}s_i^2$ and $\mathsf Y=e^{.11}\prod_{i\in S}(1+.4s_i/b)-1$. Then $c_{S1}=\frac a3$, $c_{S2}=\frac{a^2}{18}+\frac{7a'}{90}-\frac B{12}$, and
+\[
+\begin{gathered}
+ [a^2]_k\le Br_k^2,\qquad[a]_k\ge kB\Bigl(1-(k-1)b-\tbinom{k-1}2b^2\Bigr),\\
+ \abs{c_{Sh}}\le b^h\mathsf Y\quad(h\ge1),\qquad[\mathsf Y]_k\le.4,\qquad[\mathsf Y^2]_k\le1.85 .
+\end{gathered}
+\]
+For $3\le k<n$
+\[
+ e_S^2\le\Bigl(\frac{k(k+2)B}4\Bigr)^2+\frac{k^2a^2}{9(.94)^{k+2}},\qquad
+ z_S^2\le\frac{1.5\,k^2a^2}{144}+3\Bigl(\frac{k(k+2)B}{14.4}\Bigr)^2\mathsf Y^2 .
+\]
+\end{lemma}
+\begin{proof}
+Counting repeated draws only increases a mean of positive terms, so $[a^2]_k\le kD+k(k-1)B^2$. For $[a]_k$ mark one draw. It has then the law $s_i^2/B$ and meets another given draw with probability $D/B\le b$. Two others meet with probability $B$.
+
+The absolute coefficients of $\mathsf c$, $\mathsf s$ of order $i$ are at most $\frac1{i!}$, and their sums from $i=1$ on are below $.11$ and $.4$. So with $x_i=s_i/b\le1$ the absolute series of $C_S$ at $1/b$ is at most $\prod(1+.11x_i^2)\prod_S(1+.4x_i)\le e^{.11}\prod_S(1+.4x_i)$, because $\sum x_i^2=1$. Its constant term is $1$. As $\mathsf Y\ge0$, we may admit all draws, so $[\mathsf Y]_k\le e^{.11}(1+.4b)^k-1\le e^{.27}-1$ and $[\mathsf Y^2]_k\le e^{.22}(1+.96b)^k\le e^{.61}$ by $(1+.4x)^2\le1+.96x$ and $kb\le.4$.
+
+In~\eqref{eq:zS} the term with $j=k+2h$ has the factor $4^{-h}k(k+2)\cdots(k+2h-2)$. The term $h=1$ is at most $\frac{ka}{12}$ in absolute value. For $h\ge2$ the bounds have ratio at most $nb/4\le.1$, so these terms are together at most $\frac{k(k+2)}{16(.9)}B\mathsf Y$. Use $(y+y')^2\le1.5y^2+3y'^2$.
+
+In~\eqref{eq:eS} all $t^2s_i\le1$. For $0\le y\le1$ we have $1-.12y^2\le\mathsf c(y)\le1$ and $1\le\mathsf s(y)\le e^{y/3}$, since $\sinc\sqrt y\le e^{-y/6}$. Hence
+\[
+ 1-B(.12t^4+.22t^2)\le\mathsf k(\varpi t)C_S(t^2)\le e^{at^2/3} .
+\]
+Integrate. Since $\frac\kappa{(k-2)!!}\int_0^\infty t^{k-1}N=1$, the upper bound gives $e_S\le(1-\frac{2a}3)^{-k/2}-1\le\frac{ka}3(1-\frac{2a}3)^{-(k+2)/2}$, and $a\le b\sqrt k\le.09$ for distinct indices. In the lower bound the part of this Gaussian integral beyond $1/\sqrt b$ is missing. There $1\le(bt^2)^6$, so it is at most $b^6k(k+2)\cdots(k+10)\le.084\,k(k+2)B$, by $kb\le.4$. Thus $-e_S\le(.12k(k+2)+.22k+.084k(k+2))B\le\frac{k(k+2)}4B$.
+\end{proof}
+
+\begin{lemma}\label{lem:mom}
+Put $(-1)!!=(-3)!!=1$. For $1\le h<\frac n2$ let $M_{h0}=\frac1{(2h+1)!!}$ and $M_{h2}=\frac1{(2h-3)!!}$. Then
+\[
+ \Bigl|\frac{\E\abs U^{2h+1}}{\kappa(2h+1)!}-M_{h0}+\frac B{12}M_{h2}\Bigr|\le\frac{.058\,b^3}{(2h-5)!!} .
+\]
+\end{lemma}
+\begin{proof}
+Let $m=\max(2,h)$ and $c_i=c_{\emptyset i}$, so $\Pi(t)=N(t)\sum c_it^{2i}$ with $c_0=1$, $c_1=0$, $c_2=-\frac B{12}$. The function $N\sum_{i\le m}c_it^{2i}$ is the transform of the signed density $\sum_{i\le m}(-1)^ic_i\varphi^{(2i)}$, $\varphi$ the normal density. It has the moments of $U$ up to order $2m$. Its absolute moment of order $2h+1$, divided by $\kappa(2h+1)!$, is $\sum_{i\le m}(-1)^ic_iM_{hi}$ with
+\begin{equation}\label{eq:Mhi}
+ M_{hi}=\frac1{(2h+1-2i)!!}\ (i\le h),\qquad M_{hi}=(-1)^{i-h-1}(2i-2h-3)!!\ (i>h),
+\end{equation}
+by integrations by parts. As $K(2h+1)!\int(\cos ty-\mathrm{Taylor}_{2h})t^{-2h-2}dt=(-1)^{h+1}\abs y^{2h+1}$, the error is at most
+\begin{equation}\label{eq:momerr}
+ \kappa\int_0^\infty\Bigl|\Pi(t)-N(t)\sum_{i\le m}c_it^{2i}\Bigr|\frac{dt}{t^{2h+2}} .
+\end{equation}
+The numbers $c_i^*=\abs{c_i}b^{-i}$ satisfy $\sum_{i\ge3}c_i^*<.033$. Since $2hb\le1$, we have $b^{i-3}(2h-5)!!\le(2h+1-2i)!!$ for $3\le i\le h$, so the terms $3\le i\le h$ of the sum above cost at most $c_i^*b^3/(2h-5)!!$ each. Up to $R=1/\sqrt b$ the integrand in~\eqref{eq:momerr} is at most $\sum_{i>m}c_i^*\,b^{m+1}t^{2m-2h}N$ with $2m-2h\in\{0,2\}$, which costs at most $\sum_{i>m}c_i^*\,b^{m+1}$, and $b^{m+1}\le b^3/(2h-5)!!$. Together this is at most $.033\,b^3/(2h-5)!!$. Beyond $R$ the polynomial divided by $t^{2h+2}$ is at most $1.12R^{-2h-2}$, $\Pi\le N$ before $\pi/(2\mu)$, and then Lemma~\ref{lem:cos}(iii) with $M=.02$ applies. This is at most $b^h(j_0(.02)+3\kappa e^{-1/(2b)}/\sqrt b)B<.025\,b^{h+2}\le.025\,b^3/(2h-5)!!$.
+\end{proof}
+
+\begin{lemma}\label{lem:scal}
+Let
+\[
+ \mathsf M=K(.66+.2802\,b)\,b,\qquad\mathsf D=2\kappa\Bigl\{\frac{.0412}6(.06+174960\,b^4)+196.83\,b^5\Bigr\} .
+\]
+Then $\sum_{7\le j<n}2^{1-j}\theta_j\mathsf A_j\le(\mathsf M+\mathsf D)B+.013\,\kappa(x-\kappa)$.
+\end{lemma}
+\begin{proof}
+\emph{Cancellation.} Let $j=2m+1$ and $L_m=\binom{2m}m4^{-m}$, so $\gamma_j=KL_m/j$. In $\mathsf A_j$ replace $\E fU$ by $\kappa$, $f$ by $\sgn_0U$ in the higher powers, and use the main terms of Lemma~\ref{lem:mom}. With
+\begin{equation}\label{eq:gen}
+ \sum_{m\ge h}\abs{a_{2m+1,h}}(2h+1)!\,y^m=(2h-1)!!\,y^h(1-y)^{-h-1/2}
+\end{equation}
+one finds
+\[
+ \sum_{h\ge0}a_{jh}(2h+1)!M_{h0}=\frac{\gamma_j}K,\qquad\sum_{h\ge1}a_{jh}(2h+1)!M_{h2}=2L_{m-2}-L_{m-1} .
+\]
+By Lemma~\ref{lem:levels} and~\eqref{eq:setmean} the part of degree $k$ in $\ip H{\widehat\Theta_j}$ is $\gamma_k\frac{(j-2)!!}{(k-2)!!}[c_{S,(j-k)/2}]_k$. So the constant term of $\mathsf A_j$ is zero. The coefficient of $B$, with $1-[1]_j\le\binom j2B$, $[c_{S1}]_k\approx\frac{kB}3$ and $[c_{S2}]_k\ge-\frac B{12}$, is
+\[
+ \binom j2\gamma_j-\tfrac23(j-2)^2\gamma_{j-2}+\tfrac16(j-4)(j-2)\gamma_{j-4}-\tfrac K6(2L_{m-2}-L_{m-1})=0 .
+\]
+All other prices are nonnegative, and we may put $\theta_j=1$ in them.
+
+\emph{Prices.} There are three errors of the order $b^3$. The error in $[c_{S1}]_k$ costs
+\[
+ 2\sum_{k\ge5}2^{1-k}\gamma_k\frac{k^2}{12}\Bigl((k-1)b+\tbinom{k-1}2b^2\Bigr)B\le\frac K6(.7902+1.681\,b)\,b^3 .
+\]
+The coefficients $c_{Sh}$ with $h\ge3$ cost, with ratio at most $.1$,
+\[
+ 2\sum_{k\ge1}2^{1-k}\gamma_k\frac{k(k+2)(k+4)}{64}\cdot\frac{.4\,b^3}{.9}\le.2995\,Kb^3 .
+\]
+For the errors of Lemma~\ref{lem:mom} sum~\eqref{eq:gen} at $y=\frac14$ over $m\ge3$. With $u=2/\sqrt3$ the factors for $h=1,2$ are $\frac u3-\frac{11}{32}<.0412$ and $\frac u3-\frac3{16}<.1975$, and $\sum_{h\ge3}(2h-1)(2h-3)3^{-h}=\frac32$. This costs at most $2K(1.971)(.058)b^3$. The sum of the three is at most $\mathsf MB$.
+
+The replacement of $f$ by $\sgn_0U$ can increase only the odd $h$. By Lemma~\ref{lem:normal} and $\E((\alpha-v)\cdot X)^{2i}\le(2i-1)!!(3b)^{2i}$, a split at $\abs U=\frac12$ gives
+\[
+ \E\mathsf a\abs U^3\le\tfrac14\E\mathsf a\abs U+16\E((\alpha-v)\cdot X)^6\le B(.06+240\cdot729\,b^4),
+\]
+and $\E\mathsf a\abs U^{2h+1}\le2(2h+1)!!(3b)^{2h+1}$ for $h\ge3$. Sum again with~\eqref{eq:gen}. The part $h\ge3$ is at most $2\kappa(.09)(3b)^7$. This is $\mathsf DB$. Finally the pairings with $x-\kappa$, from $a_{j0}=L_m$ and from $\abs{\ip{F_1}{(\widehat\Theta_j)_1}}\le(2m-1)!!\,(.4)b^m\kappa(x-\kappa)$, cost at most $2\kappa(x-\kappa)\sum_{m\ge3}4^{-m}(L_m+(2m-1)!!\,(.4)b^m)\le.013\,\kappa(x-\kappa)$.
+\end{proof}
+
+\begin{proposition}\label{prop:small}
+For $b\le.02$, $P_n(\theta)+R_n(1,0)$ is less than $.056B$ if $b\le.002$, and less than $.073B$ in all cases. So~\eqref{eq:goal} holds.
+\end{proposition}
+\begin{proof}
+\emph{The price of one degree.} The numbers $g_k$ increase, $g_7>1.1533$ and $g_9>3.73$. For $k<7$ we have $\beta_k^*=0$, and $\beta_k^*\le1$ otherwise. By $-2ez\le.28e^2+z^2/.28$ and monotonicity in $\beta_k^*$ one gets $\mathsf p_k(e,z)\le\mathsf e_ke^2+\mathsf z_kz^2$ with
+\[
+ (\mathsf e_k,\mathsf z_k)=(.28,13.04),\ (.28,6.44),\ (9.64,33.42),\ (1.76,5.28)\quad\text{for }k=3,\ 5,\ 7\text{ and }k\ge9 .
+\]
+By Lemma~\ref{lem:scoef} $[\mathsf p_k(e_S,z_S)]_k\le b^3\mathsf u_k+b^4\mathsf u_k'$ with
+\begin{align*}
+ \mathsf u_k&=k^3\Bigl(\frac{\mathsf e_k}{9(.94)^{k+2}}+\frac{\mathsf z_k}{96}\Bigr),\\
+ \mathsf u_k'&=(k-1)\mathsf u_k+k^2(k+2)^2\Bigl(\frac{\mathsf e_k}{16}+.027\,\mathsf z_k\Bigr).
+\end{align*}
+From $k=17$ on, the terms $2^{1-k}\gamma_k\mathsf u_k$ and $2^{1-k}\gamma_k\mathsf u'_k$ have ratios at most $\frac12$. So with the terms up to $k=17$, the last one doubled,
+\[
+ \sum_{3\le k<n}2^{1-k}\gamma_k\bigl[\mathsf p_k(e_S,z_S)\bigr]_k\le K(.86\,b+13.65\,b^2)B .
+\]
+
+\emph{The sum.} Moreover $R_n(1,0)\le2^{-n}(1-\sum_{j<20}\gamma_j)<.0013B$ by $2^{h_0}b\ge.01$. In Proposition~\ref{prop:levels} the coefficient of $-(x-\kappa)$ is larger than that of $x-\kappa$ in Lemma~\ref{lem:scal}. So the sum divided by $B$ is at most
+\[
+ \frac{4\rho\Gamma_0m_0}{64l^7}+\nu T^2+K(.86\,b+13.65\,b^2)+\mathsf M+\mathsf D+.0013 .
+\]
+The first term is $.0472$. The sum increases with $b$. It is less than $.0512$ at $b=.002$ and less than $.0724$ at $b=.02$. If $P_n(\theta)<0$, then~\eqref{eq:goal} follows from $R_n(1,0)<\mathcal L(b)$ alone, and otherwise from $\beta_7\le1$.
+\end{proof}

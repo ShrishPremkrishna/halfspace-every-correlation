@@ -1,0 +1,97 @@
+\section{The results}\label{sec:intro}
+A \emph{halfspace} is a function $f(x)=\sgn(a\cdot x-t)$ on $\{-1,1\}^n$ with $a\in\R^n$, $t\in\R$ and one fixed value $1$ or $-1$ at all ties $a\cdot x=t$. Constants are included. Let $X$ be uniform on $\{-1,1\}^n$ and let $\widehat f(A)=\E f(X)\prod_{i\in A}X_i$. The \emph{noise stability} of $f$ at correlation $r\in[0,1]$ is
+\[
+ S_r(f)=\sum_{A}r^{\abs A}\widehat f(A)^2=\E f(X)f(X'),
+\]
+where the pairs $(X_i,X_i')$ are independent, with uniform marginals and correlation $r$. Put
+\[
+ K=\frac2\pi,\qquad \kappa=\sqrt K,\qquad G(r)=K\arcsin r .
+\]
+
+\begin{theorem}\label{thm:every}
+For every $n$, every halfspace $f$ on $\{-1,1\}^n$, with any threshold and either value at ties, and every $0<r<1$,
+\[
+ S_r(f)>\frac2\pi\arcsin r .
+\]
+\end{theorem}
+
+Gopi~\cite[Conjecture~3]{Go} conjectured $S_r(f)\ge G(r)$ for all halfspaces and $0\le r\le1$. For $r=0$ and $r=1$ the inequality is trivial. Kamath, Kumar and Manurangsi~\cite[Conjecture~1]{KKM} state the question for unbiased halfspaces in odd dimension. The function $G$ is the limit of $S_r$ for majorities of odd order~\cite{Go},~\cite[Theorem~5.18]{OD}. So $G(r)$ is the infimum of $S_r$ over all halfspaces, and it is not attained for $0<r<1$. The theorem does not say that majority has the smallest stability among the halfspaces on $n$ bits. For odd $n\ge5$ this fails at some $r$ by examples of Gopi~\cite[Theorem~11]{Go}. See also~\cite{Jain,BS,KKM}.
+
+At $r=\frac13$ the theorem has a consequence for elections. A \emph{Condorcet winner} among three candidates is one who beats both others in pairwise votes. Let each of $n$ voters have one of the six strict orders of the candidates, uniformly and independently. Fix real weights $a_1,\dots,a_n$ with $a\cdot x\ne0$ on the cube, and let the sign of the weighted vote decide each of the three pairs, with the same weights.
+
+\begin{corollary}\label{cor:vote}
+In this model the probability of a Condorcet winner is more than
+\[
+ \frac34+\frac3{2\pi}\arcsin\frac13=.91226\ldots
+\]
+for all $n$ and all such weights. This is the limit for equal weights as $n\to\infty$ through odd numbers, so no larger constant is possible.
+\end{corollary}
+
+The proof, by Kalai's formula~\cite{Kalai}, is in Section~\ref{sec:voting}. AI systems found the proofs and wrote this paper. No person has checked it, and the earlier papers of the author that it uses have not been refereed. The proof uses calculations in rational and integer arithmetic, described in Section~\ref{sec:formal}. \leanstatus
+
+\subsection{Background}
+Benjamini, Kalai and Schramm~\cite{BKS} introduced noise sensitivity and compared halfspaces with majority. Peres~\cite{Peres} proved a bound of the right order for $1-S_r(f)$ near $r=1$. The identity in his proof, by which the noise first reveals a random part of the weighted sum, is used in both halves of ours. Mossel, O'Donnell and Oleszkiewicz~\cite{MOO} proved that majority is asymptotically most stable among balanced functions with small influences. Mossel~\cite{Mos} extended this to several functions and to the prediction of a function from a random sample of the bits. For halfspaces the comparison goes in the other direction. The connection of $G$ with the weight of degrees zero and one, the folklore conjecture recorded by O'Donnell~\cite[Conjecture~5.3]{OD}, is described in~\cite[Section~3.4]{Go}. Eriksson~\cite{ErS} proves $S_r(f)\ge1-\sqrt{1-r}$ for every halfspace and gives two terms of the expansion of the supremum of $1-S_r$ as $r\to1$. See also Shmalo~\cite{Shmalo}. Earlier papers of the author treat $r$ near $1$ and small weights~\cite{N}, $r=\frac12$~\cite{Nh}, and $r$ near $0$, near $\frac12$ and one large weight~\cite{Ng}.
+
+The sign of the revealed part of the sum is a \emph{prediction} of $f$ from a random sample of the bits. For $0<p<\frac12$, odd $n$ and functions with values $\pm1$ and mean zero, Kamath, Kumar and Manurangsi~\cite[Conjecture~2]{KKM} conjecture that the best such prediction is at most as good as in the limit of majorities. Sakai~\cite{Sa} proves, in Lean, that for odd $n\ge3$ and every density $0<p<1$ of the sample majority is the most predictable of the odd permutation-symmetric functions with values in $[-1,1]$. The proof for $r\ge\frac9{10}$ in~\cite{Wide} bounds the prediction of every odd function. Below $\frac9{10}$ we use the special form of a halfspace in the prediction as well.
+
+\emph{Inputs.} Three results are used without proof. For a halfspace of mean zero, with $W_j=\sum_{\abs A=j}\widehat f(A)^2$,
+\begin{equation}\label{eq:one}
+ W_1\ge K\quad\text{\cite{P4}},\qquad\qquad W_1+W_3\ge\tfrac76K=\frac7{3\pi}\quad\text{\cite{P5}},
+\end{equation}
+and Corollary~1.2 of~\cite{Wide}: $S_r(f)>G(r)$ for every halfspace and $\frac9{10}\le r<1$. The first bound in~\eqref{eq:one} is used throughout, the second one only for $r<\frac12$, in Lemma~\ref{lem:secant}. The rest of the paper is self-contained, apart from published facts that are cited where they are used.
+
+\subsection{Overview of the proof}\label{sec:over}
+Section~\ref{sec:setup} reduces the theorem to $f=\sgn(a\cdot X)$ with $a\cdot x\ne0$ on the cube. Let
+\[
+ x=\norm{\widehat f_1},\qquad v=\widehat f_1/x,\qquad U=v\cdot X,\qquad B=\sum v_i^4,
+\]
+with $\widehat f_1=(\widehat f(\{i\}))_i$. By~\eqref{eq:one}, $x\ge\kappa$. The number $B$ measures the distance of $U$ from a normal variable, and all errors are compared with it. In the limit of many equal weights $f$ is close to the vector
+\begin{equation}\label{eq:H}
+ H_S=\kappa(-1)^{(j-1)/2}(j-2)!!\prod_{i\in S}v_i\quad(j=\abs S\text{ odd}),\qquad H_S=0\quad(j\text{ even}),\qquad(-1)!!=1 .
+\end{equation}
+It is the common reference of both halves. We write $J_z=G(z)/z=\sum_{j\,\mathrm{odd}}\gamma_jz^{j-1}$, so $\gamma_j$ is the weight of degree $j$ in the limit, and $\frac76K=\gamma_1+\gamma_3$.
+
+\emph{Predictions.} Let $p=(1-r)/2$, and reveal each bit with probability $p$. Let $g$ be the sign of the revealed part of $a\cdot X$, with value $0$ at ties. By Peres' identity $\E fg=\frac12(1-S_r(f))$: the more stable $f$ is, the worse it is predicted by $g$. On the other hand three vectors with sum zero show that $g$ itself satisfies an inequality of the form $\norm g_P^2\le\frac23$. It contains the terms of $g$ that depend on the set of revealed bits, the \emph{mask}. So $S_r(f)\le G(r)$ implies
+\begin{equation}\label{eq:three}
+ \ip{Cf}g\ge J_d,\qquad \norm f_r^2\le J_r,\qquad\norm g_P^2\le J_{1/2},\qquad d=\sqrt p,
+\end{equation}
+where $\norm f_r^2=S_r(f)/r$ and $C$ multiplies the degree $j$ by $d^{j-1}$. All three are equalities in the limit of many equal weights. At $r=\frac12$ they contradict each other at once, by~\eqref{eq:half}. This point divides the proof.
+
+\emph{Below one half, first step: a remainder at $\frac12$.} At $r=\frac12$ the three relations place $g$ within distance $\sqrt{2\varepsilon}$ of $f$, where $\varepsilon=S_{1/2}(f)/\frac12-J_{1/2}$. A test function that sees both the mask and the fourth powers of the $v_i$ shows that they are farther apart. The test is $U-cU^3$ on the revealed bits, multiplied by a density under which a coordinate with larger $v_i^2$ is revealed more often. This \emph{tilt} gives $\varepsilon>.074B$ for $B$ between $.002^2$ and $.13^2$, and similar bounds elsewhere (Theorem~\ref{thm:tilt}).
+
+\emph{Second step: interpolation.} Suppose $S_r(f)\le G(r)$ for some $r<\frac12$. The excesses $S_z(f)/z-J_z$ at $z=r$, $\frac12$ and $q>\frac12$ are power series in $z$. If one interpolates between $r$ and $q$ so that the degrees $5$ and $n+1$ drop out, degrees $1$ and $3$ help by~\eqref{eq:one}, and the degrees above $n$ cost only a small explicit number. What is left bounds the excess at $\frac12$ from above by this number, by the excess at $q$ and by the positive parts of $W_j-\gamma_j$ for $7\le j<n$ (Lemma~\ref{lem:secant}). The number $r$ no longer occurs. We take $q=1$, where the excess is zero, or $q=\frac9{10}$, where the prediction from one bit in twenty bounds it (Section~\ref{sec:nine}).
+
+\emph{Third step: one square on a noisy copy.} It remains to show that a weighted sum of $W_j-\gamma_j$ over $7\le j<n$ is less than about $.07B$. Expanding $f=H+F$ gives $\norm{F_j}^2$ in every degree. We bound all of them together. Let $\mathcal M$ be a majorant of $\abs\cdot$ whose Fourier transform has bounded support. For every polynomial $P$ on the cube $\E f(U+P)\le\E\mathcal M(U+P)$. If $P$ is evaluated at a noisy copy of $X$, conditioning on this copy leaves enough randomness in $U$ to make the second-order term in $P$ integrable. Maximizing over $P$ gives
+\begin{equation}\label{eq:copy0}
+ \sum_Sl^{\abs S}\bigl(\widehat f(S)-\widehat{\mathcal M'(U)}(S)\bigr)^2\le4\Gamma\,(\E\mathcal M(U)-x),\qquad l=.91,
+\end{equation}
+with an explicit $\Gamma$ of size about $1.4$ (Lemma~\ref{lem:copy}). The right side is at most a constant times $B$. Every degree is contained in this one square, and since $l>\frac12$ it is strong in high degrees. Hermite polynomials of $U$ account for the terms linear in $F$ (Lemma~\ref{lem:levels}). For $B\le.02^2$ all prices are added in one explicit sum, with a cutoff $n$ that grows as $B\to0$ (Section~\ref{sec:small}). For $.02^2\le B\le.13^2$ they are summed by a certificate with $83$ rectangles (Section~\ref{sec:finite}). For larger $B$ the first two steps suffice.
+
+\emph{Above one half, first step: the polar form of the inverse norm.} Let $\psi(u)=2\Phi(\sigma u)-1$ with $\sigma=r/\sqrt{1-r^2}$, the smoothed sign that appears when a normal variable with correlation $r$ is integrated out. Completing the square against $\norm f_r^2$ requires an upper bound for $D_r=\sum r^{-\abs A}\widehat{\psi(U)}(A)^2$, a norm with growing weights. It is a double integral over two frequencies $s,t$ of a difference of two products over the coordinates, with a factor $1/(st)$. In polar coordinates in the $(s,t)$ plane each factor can be bounded on the whole half-line of the radius by an exponential of a square, with the correct term of fourth order, and a positive integral over the angle is left. This gives $D_r\le G(r)+(\text{signed term}+R)B$ with a small $R$ (Theorem~\ref{thm:inv}). With this bound, and with a price that the mask terms of $g$ must pay, Section~\ref{sec:caps} shows that $S_r(f)\le G(r)$ forces $B\le.005$ and $x\le\kappa+cB$ with $c<.0123$.
+
+\emph{Second step: two squares at once.} It remains to exclude $x$ between $\kappa$ and $\kappa+cB$. Add the three inequalities~\eqref{eq:three} with the positive multipliers $1,\alpha,\beta$ and expand $f$ and $g$ around $H$. The linear terms are pairings of $f$ with a function $T_f$ of $U$, and of $g$ with a function $T_g$ of $V$, the revealed sum. They are differences of two smoothed signs. We choose $\alpha$ and $\beta$ so that the first-order terms at the origin cancel. Then $T_f$ and $T_g$ have the sign of their argument. Therefore $\E fT_f\le\E\abs{T_f}$ and $\E gT_g\le\E\abs{T_g}$ lose nothing to first order in $B$, whatever $f$ and $g$ do where $U$ or $V$ is near zero. What remains is an identity between signed terms of order $B$, whose sum is
+\begin{equation}\label{eq:gain}
+ -\frac{K}{24}\,\frac{2r-1}{p\sqrt{1-p}}\,B ,
+\end{equation}
+negative for $r>\frac12$. It pays for the errors: two completed squares, the mixed terms of the mask, and the remainders in the expansions. An interval calculation with $68$ intervals of $r$ shows that at least $.001(2r-1)B$ is left.
+
+Neither half distinguishes cases by the arithmetic of the weights. The cited proof of the first bound in~\eqref{eq:one} does.
+
+\subsection{Notation}\label{sec:notation}
+For the unit vector $v$ put $s_i=v_i^2$ and
+\[
+ B=\sum s_i^2,\qquad D=\sum s_i^3,\qquad \mu=\max\abs{v_i} .
+\]
+Then $D\le\mu^2B$, $\mu^4\le B$ and $B^2\le D\le B^{3/2}$. $N(t)=e^{-t^2/2}$, $\mathcal N$ is a standard normal variable, $\Phi$ its distribution function, $\sgn_0$ is the sign with $\sgn_0(0)=0$, $\sinc t=\sin t/t$ and $u_z=(1-z^2)^{-1/2}$. For a function on sets, $W_j(f)=\sum_{\abs A=j}\widehat f(A)^2$ and $f_j$ is its part of degree $j$. We use $K\int_0^\infty t^{2k}N(t)\,dt=\kappa\,(2k-1)!!$,
+\begin{equation}\label{eq:gam}
+ \gamma_j=K\frac{((j-2)!!)^2}{j!},\qquad\sum_{j\,\mathrm{odd}}\gamma_jz^{j-1}=J_z,\qquad\sum_{j\,\mathrm{odd}}j\gamma_jz^{j-1}=Ku_z,\qquad\sum_{j\,\mathrm{odd}}\gamma_j=1
+\end{equation}
+and
+\begin{equation}\label{eq:abs}
+ \abs y=K\int_0^\infty\frac{1-\cos(ty)}{t^2}\,dt,\qquad (c-\abs y)_+=K\int_0^\infty\frac{1-\cos(ct)}{t^2}\cos(ty)\,dt\qquad(y\in\R,\ c\ge0).
+\end{equation}
+Coordinates $v_i=0$ are omitted in sums and means in which one divides by $v_i$ or $s_i$. A coefficient divided by $\prod_{i\in S}v_i$ stands for the formula multiplied by this product. Sums over degrees run over odd $j$. For draws, $[h]_j$ is the mean of $h(S)$ over $j$ independent indices with probabilities $s_i$, counted as zero unless they are distinct, and $S$ is then their set. Thus
+\begin{equation}\label{eq:setmean}
+ \sum_{\abs S=j}H_S^2h(S)=\gamma_j\,[h]_j .
+\end{equation}
+Decimals in displayed inequalities are exact numbers.

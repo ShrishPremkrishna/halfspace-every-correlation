@@ -1,0 +1,104 @@
+\section{The middle interval}\label{sec:finite}
+Let $.02\le b\le.13$. Take $q=\frac9{10}$, $\bar\varepsilon=\varepsilon_*(b)$ from Proposition~\ref{prop:nine}, and $n=12,10,8$ for $b$ in $[.02,.045]$, $[.045,.1]$, $[.1,.13]$. We bound the quantities in Proposition~\ref{prop:levels} by explicit functions of $(b,\lambda)$ and then check~\eqref{eq:goal} on rectangles. This section is a computation. It contains no new idea.
+
+\subsection{The scalar part}
+\begin{lemma}\label{lem:price}
+If $\E\mathcal M(U)\le\kappa+.27B$, then $\sum_{7\le j<n}2^{1-j}\theta_j\mathsf A_j\le P_*B+.05(x-\kappa)$ with $P_*=.00382$ for $n=8$ and $P_*=.00460$ for $n=10,12$.
+\end{lemma}
+\begin{proof}
+Let $j=2m+1\in\{7,9,11\}$. The numbers $C_{kh}=\sum_{\abs S=k}\prod_Ss_i\,c_{Sh}$ are the coefficients of $z^ky^h$ in $\prod_i(\mathsf c(ys_i)+zs_i\mathsf s(ys_i))$ and polynomials in the power sums $\pi_i=\sum_\nu s_\nu^i$. With the signed density of Lemma~\ref{lem:mom} for the cutoff $5$ and the numbers~\eqref{eq:Mhi}, the main part of $\mathsf A_j/K$ is
+\[
+2\sum_{i=0}^5(-1)^iC_{0i}\sum_{h}a_{jh}(2h+1)!M_{hi}-2\sum_{k\le j}(j-2)!!(k-2)!!\,C_{k,(j-k)/2}+(j-2)!!^2C_{j0}-\frac{\gamma_j}K,
+\]
+with $h\ge0$ for $i=0$ and $h\ge1$ for $i\ge1$. By the cancellation in Lemma~\ref{lem:scal} it has no monomial of weight less than $3$ in the $\pi_i$. We use $\pi_1=1$ and $0\le\pi_i\le b^i$ for the positive monomials and omit the negative ones. The linear pairings with $x-\kappa$ cost at most $2\kappa(a_{j0}+(j-2)!!\,C^{\mathrm{abs}}_{1m})(x-\kappa)$, where absolute values of coefficients are taken.
+
+\emph{The error in the moments} is~\eqref{eq:momerr} with $5$ in place of $m$. Let $R=\pi/(2\sqrt b)$, let $f_i$ be the absolute coefficients of $\mathsf c$, $\sum_ie_iy^i=\exp\sum_{i\ge2}f_iy^i$ and $\mathsf L=\sum_{i\ge6}e_i(\pi^2/4)^{i-6}$. Up to $R$ the difference is at most $N\mathsf L(bt^2)^6$. Beyond $R$ use the coefficients $e_ib^i$, Gaussian tails, and the paired centers of Lemma~\ref{lem:cos}(iii) starting at $R$. So the error of $\E\abs U^{2h+1}/(\kappa B)$ is at most $(2h+1)!$ times
+\[
+ b^4\mathsf L\,(9-2h)!!+\frac\kappa B\Bigl\{\sum_{i\le5}e_ib^i\!\int_R^\infty\! t^{2i-2h-2}N\,dt+R^{2-2h}\Bigl(\frac{N(R)}{R^5}+\frac{\sqrt{2\pi}}{90}\Bigl(1+\frac{28.4b}{\pi^2}\Bigr)b^3\Bigr)\Bigr\} .
+\]
+\emph{Where $f\ne\sgn_0U$.} By Lemma~\ref{lem:normal} $\E\mathsf a\abs U\le.27B$, and $\abs U$ is there at most a sum of signs with norm at most $.49$. For $\abs U\le3.4$ use the largest Bernstein coefficient of $-2\sum_{h\ge1}a_{jh}z^h$ on $32$ intervals of $[0,3.4^2]$. For $\abs U>3.4$ integrate the tail $2e^{-z^2/(2(.49)^2)}$.
+
+All prices increase with $b$. The program \code{scalar.py} evaluates them at $b=.045,.1,.13$, multiplied by $2^{1-j}\beta_j^*$, and obtains the coefficients $.004447$, $.004539$, $.003785$ of $B$ and less than $.0097$ of $x-\kappa$.
+\end{proof}
+
+\subsection{The integrals}
+\begin{lemma}\label{lem:fint}
+Let $0<\chi\le1$ with $\chi^2\ge\frac{1-\lambda}{1-b}$, $\varpi=2.27\chi b$, and let $R>0$ with $bR^2\le3.42$, $\varpi R\le1.6$. Put $\mu_0(t)=t^2\max\{\mathsf S(Bt^2),(1-b)\mathsf S(\chi^2Bt^2)\}$. In Proposition~\ref{prop:levels} one may take
+\[
+\begin{gathered}
+ 1+e_S=\frac\kappa{(k-2)!!}\int_0^Rt^{k-1}N(t)\,\mathsf k(\varpi t)C_S(t^2)\,dt,\qquad\Gamma_0=\frac1\pi\int_0^{2\pi/\varpi}\mathsf k(\varpi t)e^{-(1-l)\mu_0(t)/2}\,dt,\\
+ m_0=\kappa\Bigl(\frac{(2.27\chi)^2}{24}+\frac1{12}+.105\,b\lambda\Bigr)+\frac KB\int_{\pi/(2\sqrt b)}^{2\pi/\varpi}\mathsf k(\varpi t)e^{-\mu_0(t)/2}\frac{dt}{t^2},\\
+ T=\frac{\sqrt2K}b\int_R^{2\pi/\varpi}\mathsf k(\varpi t)e^{-\mu_0(t)/4}\frac{dt}t .
+\end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lem:sint}, but the product is kept from $\pi/(2\sqrt b)\le\pi/(2\mu)$ on, and only the part of~\eqref{eq:VS} up to $R$ is retained in $\mathcal V^0$. Since $\mathsf S$ decreases, $\mu\ge\mu_0$ by~\eqref{eq:damp}.
+\end{proof}
+
+\subsection{Pointwise bounds}
+For $\abs S=k$ let
+\[
+ u=\frac1b\sum_{i\in S}s_i,\qquad u'=\frac1B\sum_{i\in S}s_i^2,\qquad\frac{u^2}k\le u'\le\min\bigl(u^2,1,\sqrt{u\lambda}\bigr).
+\]
+\begin{lemma}\label{lem:point}
+Let $I_i=\frac\kappa{(k-2)!!}\int_0^Rt^{k-1+2i}N(t)e^{but^2/3}dt$ and $B'=B(1-u')$. Then
+\[
+ I_0-\tfrac{\varpi^2}{24}I_1-\bigl(\tfrac{B'}{12}+.008Bu'\bigr)I_2-.041DI_3\le1+e_S\le I_0-\tfrac{\varpi^2}{40}I_1-\tfrac{B'}{12}\bigl(I_2-\tfrac{\varpi^2}{40}I_3\bigr)+\tfrac{B'^2}{288}I_4 .
+\]
+For $h\ge3$, $\abs{c_{Sh}}$ is at most the coefficient of $y^h$ in $\exp\sum_{i\ge1}b^i(\abs{[z^i]\mathsf c}+u\abs{[z^i]\mathsf s})y^i$.
+\end{lemma}
+\begin{proof}
+For $0\le y\le3.42$ and $0\le z\le1.6$ one has
+\[
+ 1-\tfrac{y^2}{12}-.041y^3\le\mathsf c(y)\le e^{-y^2/12},\quad1-.008y^2\le\mathsf s(y)e^{-y/3}\le1,\quad1-\tfrac{z^2}{24}\le\mathsf k(z)\le1-\tfrac{z^2}{40} .
+\]
+The bound $\mathsf c\le e^{-y^2/12}$ follows from $\tan y\ge y+\frac{y^3}3$ up to the first zero and is clear beyond it. The others are polynomial inequalities after Taylor expansion, checked by \code{scalar.py} in Bernstein form. In the product $C_S$ take $e^{but^2/3}$ out of the selected factors. At most one factor is negative, since $BR^4\le3.42^2<2(\frac\pi2)^4$. The others lie in $[0,1]$, so a negative product is at least its negative factor. In all cases the product is at least $1$ minus the sum of the defects, and at most $(1-\frac{\varpi^2t^2}{40})e^{-B't^4/12}$. Expand the last exponential to second order. For the coefficients replace all series by their absolute values, with $\sum_is_i^h\le b^h$ for $h\ge2$ and $\sum_Ss_i^h\le ub^h$.
+\end{proof}
+
+\begin{lemma}\label{lem:draws}
+Let $k\ge3$, $C_i=\binom i2$ and $\Omega_i=\min\bigl(1,1-C_iB+2\binom i3D+3\binom i4B^2\bigr)$, and let
+\[
+ \Xi=\min\Bigl(1-\lambda\bigl(1-(1-b)^{k-1}\bigr),\ \Omega_{k-1}-(k-1)b\lambda\pos{(1-b)^{k-2}-C_{k-2}B}\Bigr) .
+\]
+Then
+\[
+\begin{aligned}
+ 1-C_kB\le[1]_k&\le\Omega_k,\\
+ 1-(k-1)b\lambda-C_{k-1}B\le[u]_k/(kb)&\le\Xi,\\
+ 1-(k-1)b-C_{k-1}B\le[u']_k/(kb\lambda)&\le\Xi,\\
+ (1-\lambda)(1-C_{k-2}B)-2(k-2)b\lambda\le[u^2-u']_k/(k(k-1)B)&\le(1-\lambda^2)\,\Omega_{k-2},\\
+ \bigl[(1-\tfrac2{k^2})u^3-(3-\tfrac4k)uu'\bigr]_k&\le k(k-1)(k-2)b^3\,\Omega_{k-3},\\
+ 0\le[(u-kb)^2]_k&\le kb(\lambda-b) .
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+For $i$ draws let $\mathsf n$ and $\mathsf t$ be the numbers of equal pairs and equal triples. The indicator of distinct draws lies between $1-\mathsf n$ and $1-\mathsf n+\binom{\mathsf n}2-\mathsf t$, and the mean of $\binom{\mathsf n}2$ is $3\binom i3D+3\binom i4B^2$. This is the first line. In $[u]_k$ and $[u']_k$ mark one draw, whose law becomes $s_i^2/B$ or $s_i^3/D$. The mean of $s_i/b$ is then $\lambda$, or at least $\lambda$. Union bounds give the lower estimates. The others avoid the marked index $i$ with probability $(1-s_i)^{k-1}\le1-(1-(1-b)^{k-1})s_i/b$. Or start with the distinctness of the others and subtract the probability that exactly one of them hits $i$. For $u^2-u'$ mark two draws. They agree with probability $\sum s_i^4/B^2\in[\lambda^2,\lambda]$. The function in the fifth line is $u^3-3uu'+\frac{2u'^2}u-\frac2u(u'-\frac{u^2}k)^2$. As $\sum_S(s_i/b)^3\ge u'^2/u$, it is at most the sum of $s_is_{i'}s_{i''}/b^3$ over distinct triples of draws. The last mean is at most the variance of $k$ independent terms.
+\end{proof}
+
+\subsection{The certificate}
+Let $\mathsf q=(1,u,u',u^2-u',(1-\frac2{k^2})u^3-(3-\frac4k)uu',(u-kb)^2)$ be the six functions in Lemma~\ref{lem:draws}. If a combination $\lambda_k\cdot\mathsf q$ is at least $2^{1-k}\gamma_k\mathsf p_k(e_S,z_S)/B$ for all $(u,u')$ in the domain and all multipliers $\theta$, its mean, bounded by Lemma~\ref{lem:draws}, is an upper bound $\mathsf P_k$ of the last terms in Proposition~\ref{prop:levels}. For each of the $83$ rectangles in $(b,\lambda)$, which cover the region $.02\le b\le.13$, $b\le\lambda\le1$, the file \code{finite.jsonl} contains rational numbers $\chi$, $R$, $\rho$ and vectors $\lambda_k$. With $\nu=40$ the program \code{finite.py} checks $m_0\le.27$, $4\rho\Gamma_0/(64l^7)\ge.05$, $g_k>\beta_k^*$ and
+\begin{equation}\label{eq:final}
+ \frac{4\rho\Gamma_0m_0}{64l^7}+\nu T^2+\sum_{3\le k<n}\mathsf P_k+P_*<\frac1{\beta_7}\Bigl(.074-\frac{R_n(q,\varepsilon_*(b))}B\Bigr) .
+\end{equation}
+By Lemma~\ref{lem:price} and $x\ge\kappa$ this proves~\eqref{eq:goal}, so with Propositions~\ref{prop:nine} and~\ref{prop:small} there is no failure for $r<\frac12$.
+
+\emph{How the majorant is checked.} In Lemma~\ref{lem:point} raise $B'^2$ to $BB'$. Then both bounds for $e_S$ are affine in $u'$. So are the six functions. The multiplier of the fifth one is nonnegative, since Lemma~\ref{lem:draws} bounds its mean only from above. Bound $z_S$ over the whole range of $u'$, with $\theta_j\in[0,\beta_j^*]$. The price $\mathsf p_k$ is convex in each argument. So for fixed $u$ it is enough to check the four corners of the rectangle for $(e_S,z_S)$ at the two ends $u'=\frac{u^2}k$ and $u'=\min(u^2,1,\sqrt{u\lambda})$. The range $0\le u\le\sqrt k$ is divided into $24$ intervals, or more for $k=7$, and a remaining positive defect is added to $\mathsf P_k$.
+
+\emph{How the integrals are bounded.} Put $y=\varpi t/(2\pi)\in[0,1]$. On $320$ to $768$ equal intervals $\mathsf k$ is at most $1$ and at most the decreasing polynomial
+\[
+ (1-y)(1.0011+.9814y-.3976y^2+1.2853y^3+.7533y^4-1.4971y^5+1.1637y^6),
+\]
+taken at the left end. This majorant is proved in Bernstein form after multiplication by $\sinc^2$. The damping $\mu_0$ is bounded from below with the unfavorable ends, with $\sinc$ replaced by its Taylor polynomial of degree ten below $3.14$ and by $0$ beyond. If $b_+$ and $b_-$ are the ends for $b$ and $\mathsf x$ is the exponent at $b_+$, the factor $\frac1b$ in $\Gamma_0$ costs $\max\{1,\mathsf r/(1+2\mathsf x(\mathsf r-1))\}$ with $\mathsf r=b_+/b_-$. The truncated Gaussian moments come from their series and recursion, and $e^{but^2/3}$ is expanded to order ten.
+
+\begin{table}[ht]\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$b$&$n$&rectangles&intervals in $t$&intervals in $u$&margin in~\eqref{eq:final}\\ \midrule
+$.02$ to $.045$&12&11&4864&1760&.000279\\
+$.045$ to $.10$&10&23&9088&3224&.000670\\
+$.10$ to $.13$&8&49&33280&8064&.000111\\ \bottomrule
+\end{tabular}
+\par\medskip
+\caption{The certificate for the middle interval. The margins are rounded down.}\label{tab:finite}
+\end{table}

@@ -1,0 +1,41 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1in,vmargin=.70in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,booktabs,array}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Noise stability of halfspaces at every correlation},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\Pr}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\Abs}[1]{\bigl\lvert#1\bigr\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\code}[1]{\texttt{#1}}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\allowdisplaybreaks
+\DeclareMathOperator{\sinhc}{sinhc}
+\DeclareMathOperator{\He}{He}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\fa}{\mathsf a}
+\newcommand{\fb}{\mathsf b}
+\newcommand{\J}{\mathcal J}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\leanstatus}{Every theorem, proposition, lemma and corollary of ours is also proved in Lean, in the form given in \code{claims.md} and from the two bounds in~\eqref{eq:one}, which have formal proofs of their own (Section~\ref{sec:lean}).}

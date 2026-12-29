@@ -1,0 +1,89 @@
+\section{One square on a noisy copy}\label{sec:copy}
+In this section and the next two, $b\le.13$, $n\ge8$ is even and $l=.91$. Sets $S$ have odd size.
+
+\subsection{The square}
+Let $\mathsf k(0)=1$, $\mathsf k(2y)=\frac{y^2}{\pi\sin^2y}\bigl(\sin y+(\pi-y)\cos y\bigr)$ for $0<y<\pi$, and $\mathsf k=0$ on $[2\pi,\infty)$. For $\varpi>0$ put
+\[
+ \mathcal M(y)=K\int_0^\infty\bigl(1-\mathsf k(\varpi t)\cos(ty)\bigr)\frac{dt}{t^2},\quad\mu(t)=\sum\sin^2(tv_i),\quad
+ \Gamma=\frac1\pi\int_0^{2\pi/\varpi}\mathsf k(\varpi t)e^{-(1-l)\mu(t)/2}\,dt .
+\]
+We use from~\cite{Wide} that $0\le\mathsf k\le1$, $1-\mathsf k(z)\le\frac{z^2}{24}$ and $\mathcal M(y)\ge\abs y$. One has $\mathsf k(2\pi t)=\widehat J(t)/\sinc\pi t$ for $0<t<1$, with the function $\widehat J(t)=\pi t(1-t)\cot\pi t+t$ in Vaaler~\cite[Theorem~6]{Va}, where majorants of the sign with compactly supported transform, after Beurling and Selberg, are treated. Let $\mathcal V_S=\E\mathcal M'(U)\prod_{i\in S}X_i$.
+
+\begin{lemma}\label{lem:copy}
+$\sum_Sl^{\abs S}(\widehat f(S)-\mathcal V_S)^2\le4\Gamma(\E\mathcal M(U)-x)$. Moreover, with $\mathsf S(z)=\sinc^2\sqrt z$ for $z\le\pi^2$ and $\mathsf S(z)=0$ beyond,
+\begin{equation}\label{eq:damp}
+ \mu(t)\ge t^2\max\Bigl\{\mathsf S(Bt^2),\ (1-b)\,\mathsf S\Bigl(\frac{1-\lambda}{1-b}Bt^2\Bigr)\Bigr\} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $X'$ be a copy of $X$ at correlation $\sqrt l$. For a polynomial $P$ on the cube let $P'$ have the coefficients $l^{-\abs S/2}\widehat P(S)$. Then $\E[P'(X')\mid X]=P(X)$, so
+\[
+ x+\ip fP=\E f(X)\bigl(U+P'(X')\bigr)\le\E\mathcal M\bigl(U+P'(X')\bigr).
+\]
+Given $X'$, the characteristic function of $U$ has modulus $\prod_i(1-(1-l)\sin^2tv_i)^{1/2}\le e^{-(1-l)\mu(t)/2}$. Expand $e^{\ii tP'}$ to first order in the integral for $\mathcal M$. The remainder is at most $\frac{t^2}2P'^2$, and the linear term is $\E\mathcal M'(U)P'(X')=\ip{\mathcal V}P$. Hence $\ip{\widehat f-\mathcal V}P\le\E\mathcal M(U)-x+\Gamma\sum l^{-\abs S}\widehat P(S)^2$. Choose the best $P$.
+
+The function $\mathsf S$ is decreasing. It is convex: for $y=2\sqrt z$ the sign of $\mathsf S''(z)$ is that of $\mathsf q(y)=y^2\cos y-5y\sin y+8(1-\cos y)$. On $[0,\pi]$ we have $\mathsf q''=y(\sin y-y\cos y)\ge0$ and $\mathsf q(0)=\mathsf q'(0)=0$. On $[\pi,\frac{3\pi}2]$ we have $\mathsf q'=(3-y^2)\sin y-3y\cos y\ge0$, and on $[\frac{3\pi}2,2\pi]$ all terms of $\mathsf q$ are nonnegative. Also $\mathsf S'(\pi^2)=0$. Now $\sin^2(tv_i)\ge t^2s_i\mathsf S(t^2s_i)$. Apply Jensen's inequality with weights $s_i$, and with the smaller weights $s_i(1-s_i/b)$ of sum $1-b$. The means of $s_i$ are $B$ and $B(1-\lambda)/(1-b)$.
+\end{proof}
+
+\subsection{Hermite polynomials}
+Let $\mathsf c(y)=e^{y/2}\cos\sqrt y$ and $\mathsf s(y)=e^{y/2}\sinc\sqrt y$, and write
+\begin{equation}\label{eq:CS}
+ C_S(y)=\prod_{i\notin S}\mathsf c(ys_i)\prod_{i\in S}\mathsf s(ys_i)=\sum_{h\ge0}c_{Sh}y^h .
+\end{equation}
+For $j=2m+1$ put
+\[
+ \Theta_j=\kappa\sum_{h=0}^ma_{jh}U^{2h+1},\qquad a_{jh}=\frac{(-1)^h(j-2)!!}{(2h+1)!\,2^{m-h}(m-h)!},
+\]
+a multiple of the Hermite polynomial of degree $j$ in $U$.
+
+\begin{lemma}\label{lem:levels}
+For odd $\abs S=k\le j$, $\widehat\Theta_j(S)=\frac{(j-2)!!}{(k-2)!!}\,c_{S,(j-k)/2}\,H_S$, and all other coefficients vanish. For $j\ge7$ put
+\[
+ \mathsf A_j=2\E f\Theta_j-2\ip H{\widehat\Theta_j}+\norm{H_j}^2-\gamma_j-2\ip{F_1}{(\widehat\Theta_j)_1} .
+\]
+Then $\varepsilon_j=\mathsf A_j+\norm{F_j}^2-2\sum_{3\le k<j}\ip{F_k}{(\widehat\Theta_j)_k}$.
+\end{lemma}
+\begin{proof}
+The coefficient of $\exp(\ii yU+y^2/2)$ at $S$ is $(\ii y)^k\prod_{S}v_i\,C_S(y^2)$. The coefficient of $y^j$ in the same function is $\ii\,\Theta_j/(\kappa(j-2)!!)$. Compare. In particular $(\widehat\Theta_j)_j=H_j$. Subtract $2\ip H{\widehat\Theta_j}$ from $2\E f\Theta_j$ and use $W_j(f)=\norm{H_j+F_j}^2$.
+\end{proof}
+
+\subsection{All degrees together}
+Fix multipliers $0\le\theta_j\le\beta_j^*$. For $\abs S=k$, $3\le k<n$, let
+\begin{equation}\label{eq:zS}
+ z_S=\sum_{k<j<n}2^{k-j}\theta_j\frac{(j-2)!!}{(k-2)!!}\,c_{S,(j-k)/2} .
+\end{equation}
+\begin{proposition}\label{prop:levels}
+Let $e_S$ be numbers and $\mathcal V^0_S=(1+e_S)H_S$ for $3\le\abs S<n$. Suppose
+\[
+ \E\mathcal M(U)\le\kappa+m_0B,\qquad\Gamma\le\Gamma_0,\qquad\sum_{3\le k<n}2^{1-k}\norm{\mathcal V_k-\mathcal V_k^0}^2\le T^2B .
+\]
+Let $\rho,\nu>0$ and $g_k=\bigl(\frac1{\rho(2l)^{k-7}}+\frac1\nu\bigr)^{-1}>\beta_k^*$ for these $k$. Then
+\[
+ P_n(\theta)\le\sum_{7\le j<n}2^{1-j}\theta_j\mathsf A_j+\frac{4\rho\Gamma_0}{64l^7}\bigl(m_0B-(x-\kappa)\bigr)+\nu T^2B+\sum_{3\le k<n}2^{1-k}\gamma_k\bigl[\mathsf p_k(e_S,z_S)\bigr]_k
+\]
+with
+\[
+ \mathsf p_k(e,z)=\beta_k^*e^2-2ez+\frac{(\beta_k^*e-z)^2}{g_k-\beta_k^*} .
+\]
+\end{proposition}
+\begin{proof}
+Write $F_S-e_SH_S=(\widehat f(S)-\mathcal V_S)+(\mathcal V_S-\mathcal V_S^0)$ and use $g_k(u+u')^2\le\rho(2l)^{k-7}u^2+\nu u'^2$. As $2^{1-k}(2l)^{k-7}=l^k/(64l^7)$, Lemma~\ref{lem:copy} gives
+\[
+ \sum_{3\le k<n}2^{1-k}g_k\sum_{\abs S=k}(F_S-e_SH_S)^2\le\frac{4\rho\Gamma_0}{64l^7}(m_0B-(x-\kappa))+\nu T^2B .
+\]
+By Lemma~\ref{lem:levels} the terms of $P_n(\theta)$ besides the $\mathsf A_j$ are $2^{1-k}(\theta_kF_S^2-2F_SH_Sz_S)$ for each $S$. Raise $\theta_k$ to $\beta_k^*$ and subtract $2^{1-k}g_k(F_S-e_SH_S)^2$. The maximum over $F_S$ is $2^{1-k}H_S^2\mathsf p_k(e_S,z_S)$. Use~\eqref{eq:setmean}.
+\end{proof}
+
+\subsection{Where $f$ and $\sgn U$ differ}
+\begin{lemma}\label{lem:normal}
+Let $\alpha$ be a unit vector with $f=\sgn(\alpha\cdot X)$. If $\E\mathcal M(U)\le\kappa+.27B$, then $\norm{\alpha-v}<.49$. If moreover $b\le.02$ and $\E\mathcal M(U)\le\kappa+.24B$, then $\norm{\alpha-v}\le3b$. With $\mathsf a=1-f\sgn_0U$ we have $\E\mathsf a\abs U\le\E\mathcal M(U)-x$, and $\mathsf a>0$ implies $\abs U\le\abs{(\alpha-v)\cdot X}$.
+\end{lemma}
+\begin{proof}
+Let $d_0=\norm{\alpha-v}$. From $\E f\,\alpha\cdot X=x\,\alpha\cdot v$ we get $x(1-\frac12d_0^2)=\E\abs{\alpha\cdot X}\ge\frac1{\sqrt2}$, the last by Szarek~\cite{Sz}. With $x\le\kappa+.27(.13)^2$ the first bound follows.
+
+Let $b\le.02$. Then $\max\abs{\alpha_i}\le\E\abs{\alpha\cdot X}\le x<.8$. Put $B_\alpha=\sum\alpha_i^4$. By the second bound of Lemma~\ref{lem:cos}(ii) for $\alpha$ and~\eqref{eq:abs}, where the terms with nonzero centers $\pi k/\abs{\alpha_i}$ are paired as there,
+\[
+ \E\abs{\alpha\cdot X}\ge\kappa\Bigl\{1-\frac13\Bigl(1+\frac{5(.8)^2}{\pi^2}\Bigr)B_\alpha\Bigr\} .
+\]
+So $\frac x2d_0^2=x-\E\abs{\alpha\cdot X}$ gives $d_0\le.78b+.94\sqrt{B_\alpha}\le.78b+.94(b+2\sqrt b\,d_0+d_0^2)$. Insert $d_0^2\le.49d_0$ to get $d_0\le7b\le.14$, and then $d_0^2\le.14d_0$ to get $d_0\le3b$. The rest is $\E\mathsf a\abs U=\E\abs U-x$ and the fact that $U$ and $\alpha\cdot X$ have different signs, or $U=0$, where $\mathsf a>0$.
+\end{proof}

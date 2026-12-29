@@ -1,0 +1,114 @@
+\section{Preparations}\label{sec:setup}
+\subsection{Reduction}\label{sec:reduce}
+Let $f$ be a halfspace. The cube is finite, so a small change of the threshold gives $f(y)=\sgn(a\cdot y-t)$ without ties, whichever value $f$ had at ties. The \emph{odd lift} $f^*(y_0,y)=y_0f(y_0y)=\sgn(a\cdot y-ty_0)$, used for this purpose in~\cite[Proposition~12]{Go}, is the sign of a form without zeros on the cube. Its coefficients are those of $f$, each even set $A$ being replaced by $A\cup\{0\}$. Hence $S_r(f^*)\le S_r(f)$ for $0\le r\le1$, and it is enough to prove Theorem~\ref{thm:every} for
+\[
+ f=\sgn(a\cdot X),\qquad a\cdot y\ne0\ \text{ for all }y\in\{-1,1\}^n .
+\]
+This $f$ is odd. It has no even degrees. From now on it is fixed. We call $S_r(f)\le G(r)$ \emph{failure} at $r$. By Corollary~1.2 of~\cite{Wide} there is no failure for $\frac9{10}\le r<1$.
+
+\subsection{Revealing a random part}\label{sec:reveal}
+Let $0<r<1$ and $p=\frac{1-r}2$, $d=\sqrt p$, $\eta=\frac r{2(1-p)}$.
+Let $I$ contain each coordinate independently with probability $p$, independently of $X$. Put
+\[
+ Y_i=X_i\one_{i\in I}/d,\qquad Z_i=(\one_{i\in I}-p)/\sqrt{p(1-p)} .
+\]
+In one coordinate $1,Y_i,Z_i$ are orthonormal and span all functions of the revealed value. So a function $g$ of the revealed bits has coefficients $g_{S,T}=\E g\prod_{S}Y_i\prod_TZ_i$ for disjoint $S,T$. We write $j=\abs S$, $k=\abs T$ and call the coefficients with $T=\emptyset$ \emph{pure}, the others \emph{mixed}. For an odd function only odd $j$ occur. Functions on the cube have only pure coefficients. Put
+\[
+ \norm a_q^2=\sum q^{\,j-1}a_S^2,\qquad \norm b_P^2=\sum2^{1-j}\eta^{k}b_{S,T}^2 ,\qquad (Cf)_S=d^{\,j-1}\widehat f(S) .
+\]
+
+\begin{lemma}\label{lem:three}
+Let $g=\sgn_0\sum_{i\in I}a_iX_i$. Then $\E fg=d\ip{Cf}g=\frac12(1-S_r(f))$, and no function of the revealed bits with values in $[-1,1]$ has a larger correlation with $f$. Failure implies the first two of the inequalities~\eqref{eq:three}, and the third holds for every odd function of the revealed bits with values in $[-1,1]$.
+\end{lemma}
+\begin{proof}
+Write $a\cdot X=P+Q$, where $P$ is the part from $I$, and let $X^I$ arise from $X$ by changing the signs in $I$. Then $\E f(X)f(X^I)=S_{1-2p}(f)=S_r(f)$, and $f(X),f(X^I)$ are the signs of $Q+P$ and $Q-P$. They differ exactly if $\abs P>\abs Q$, and then $f=g$. If they agree, changing the sign of $P$ changes $g$ and not $f$. So $\E fg=\frac12(1-S_r(f))$, and $g$ is a sign of the conditional mean of $f$, since the law of $Q$ is symmetric. This is Peres' identity~\cite{Peres}. It appears in this form also in~\cite[Lemma~1]{ErS}. By $\frac12(1-G(1-2p))=G(\sqrt p)$ failure gives $\E fg\ge G(d)$. For fixed $X$ the mean of $\prod_SY_i\prod_TZ_i$ is $0$ if $T\ne\emptyset$ and $d^{\,j}\prod_SX_i$ otherwise, so $\E fg=d\ip{Cf}g$. The second inequality is failure divided by $r$.
+
+For the third let three vectors have independent coordinates, whose triples are $(0,0,0)$ with probability $1-\frac{3p}2$ and each permutation of $(0,1,-1)$ with probability $\frac p4$. Each vector has the law of $(X_i\one_{i\in I})$. The correlation of $\prod_SY_i\prod_TZ_i$ for one vector with the same product for the negative of another one is $2^{-j}\eta^k$, since a given pair of vectors is nonzero together with probability $\frac p2$, and then with opposite signs. Different products are uncorrelated. If $g_1,g_2,g_3$ are the values of $g$ at the three vectors, then $\sum2^{-j}\eta^kg_{S,T}^2=-\E g_1g_2=-\frac13\E(g_1g_2+g_2g_3+g_3g_1)\le\frac13$, because the products of three numbers in $[-1,1]$ have sum at least $-1$. Multiply by $2$ and use $G(\frac12)=\frac13$.
+\end{proof}
+
+Let $x,v,U$ be as in Section~\ref{sec:over} and put $V=v\cdot Y$, $x'=\E gV$.
+The characteristic functions of $U$ and $V$ are
+\[
+ \Pi(t)=\prod_i\cos(tv_i),\qquad \Psi(t)=\prod_i\bigl(1-p+p\cos(tv_i/d)\bigr) .
+\]
+For $p\le\frac13$ and $u>0$ the function $e^{pu^2/2}(1-p+p\cos u)$ has the derivative $pe^{pu^2/2}[u(1-p+p\cos u)-\sin u]>0$, since $3\sin u<u(2+\cos u)$. Hence $\Psi\ge N$, with strict inequality for $t>0$. This comparison is also in~\cite[Lemma~2]{ErS}. So~\eqref{eq:abs} gives
+\begin{equation}\label{eq:pred}
+ x'\le\E\abs V<\kappa\le x .
+\end{equation}
+The same bound in the direction of the vector $g_1=(g_{\{i\},\emptyset})_i$ gives $\norm{g_1}\le\kappa$.
+
+Suppose failure at $r=\frac12$. Here $d=p^{1/2}=\frac12$, the bilinear form $\ip{Cf}g$ is at most $xx'+\frac12(\norm f_{1/2}^2-x^2)+\frac12(\norm g_P^2-x'^2)$, and $J_{1/2}=\frac23$. So~\eqref{eq:three} gives
+\begin{equation}\label{eq:half}
+ \tfrac23\le xx'+\tfrac12\bigl(\tfrac23-x^2\bigr)+\tfrac12\bigl(\tfrac23-x'^2\bigr)=\tfrac23-\tfrac12(x-x')^2 ,
+\end{equation}
+which contradicts $x'<\kappa\le x$. So there is no failure at $r=\frac12$.
+
+\subsection{Products of cosines}
+\begin{lemma}\label{lem:cos}
+\begin{enumerate}
+\item Let $t\ge0$. For $\mu t\le\frac\pi2$ the difference $N(t)-\Pi(t)$ lies between $0$ and $.17Bt^4N(t)$, and
+\begin{equation}\label{eq:cos}
+ \Bigl(\frac{Bt^4}{12}-\frac{B^2t^8}{288}\Bigr)N\le N-\Pi\le\Bigl(\frac{Bt^4}{12}+.035\,Dt^6\Bigr)N .
+\end{equation}
+For $\mu t\ge\frac\pi2$ these three bounds, without the lower bound $0$, hold with $N$ in place of $N-\Pi$.
+\item For all $t$, $\abs\Pi\le\exp[-t^2(\frac12-.086Bt^2)]$ and $\abs\Pi\le\sum_is_i\exp[-\frac12\dist(t,\frac\pi{\abs{v_i}}\mathbb Z)^2]$.
+\item If $\mu^2\le M\le2$, then
+\[
+ \int_{\pi/2\mu}^\infty\frac{\abs\Pi}{t^4}\,dt\le\Bigl[\Bigl(\frac2\pi\Bigr)^5\frac{e^{-\pi^2/(8M)}}{\sqrt M}+\frac{\sqrt{2\pi}}{90}\Bigl(1+\frac{28.4M}{\pi^2}\Bigr)\Bigr]D=:\frac{j_0(M)}\kappa D .
+\]
+\item Let $B\le C\le.026$ and $R=\pi/(2C^{1/4})$, $T=1.4/\sqrt C$, $V=2/\sqrt C$. Then
+\begin{equation}\label{eq:F}
+ \int_{\pi/2\mu}^\infty\frac{\abs\Pi}{Bt^4}\,dt\le\mathcal F(C):=\Bigl(\frac2\pi\Bigr)^4\Bigl[\frac{e^{-.33R^2}}{.66R}+\frac{e^{-.156T^2}}{.312T}\Bigr]+\frac{e^{-V^2/2}}{4V^3}+\frac{\sqrt{2\pi}}{24}\Bigl(1+\frac{5\sqrt C}{\pi^2}\Bigr)C .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) From $\log\cos u\le-\frac{u^2}2-\frac{u^4}{12}$ and $1-e^{-y}\ge y-\frac{y^2}2$ one gets the lower bounds. For the upper ones consider $k(y)=(1-e^{y/2}\cos\sqrt y)/y^2$ on $[0,\frac{\pi^2}4]$. Integrating the derivative of the numerator,
+\[
+ k(y)=\frac12\int_0^1\!\!\int_0^1bz^2e^{by/2}h(z^2by)\,dz\,db,\qquad h(y)=\sinc\sqrt y .
+\]
+On this interval $h\ge\frac2\pi$, $h'\ge-\frac16$ and $h''\ge\frac1{75}$, so $e^{y/2}h(z^2y)$ has second derivative at least $e^{y/2}(\frac1{2\pi}-\frac{z^2}6+\frac{z^4}{75})>0$. Thus $k$ is convex, with end values $\frac1{12}$ and $16/\pi^4<.17$ and a chord of slope below $.035$. Telescope the product of the numbers $e^{t^2s_i/2}\cos(tv_i)\in[0,1]$. For $\mu t\ge\frac\pi2$ use $Bt^4\ge(\frac\pi2)^4$ and $Dt^6\ge(\frac\pi2)^6$.
+
+(ii) We have $-\log\abs{\cos u}\ge\frac12\dist(u,\pi\mathbb Z)^2$, and $u^2-\dist(u,\pi\mathbb Z)^2\le\frac{27}{16\pi^2}u^4$ with equality at $u=\frac{2\pi}3$. For the second bound write $\abs\Pi\le\prod_i(\exp[-\dist(tv_i,\pi\mathbb Z)^2/(2s_i)])^{s_i}$ and use the inequality of weighted arithmetic and geometric means, as Haagerup~\cite[Lemma~1.3]{Haa}.
+
+(iii) In the second bound of~(ii) the terms with center $0$ contribute at most $e^{-R_0^2/2}R_0^{-5}$ with $R_0=\pi/(2\mu)$. Divide by $D\ge\mu^6$ and increase $\mu$ to $\sqrt M$, which is allowed up to $M=\frac{\pi^2}4$. For a center $c=\pi k/\abs{v_i}$ pair the points $c(1\pm y)$, $y\le\frac12$. The mean of $(1\pm y)^{-4}$ is at most $1+28.4y^2$, by convexity in $y^2$. Integrate over all of $\R$ and use $\sum k^{-4}=\pi^4/90$.
+
+(iv) By $\mu^4\le B$ the integral starts at least at $\pi/(2B^{1/4})$, where $1/(Bt^4)\le(2/\pi)^4$. By~(ii) the exponent is at least $.33t^2$ up to $1.4/\sqrt B$ and at least $.156t^2$ from there to $2/\sqrt B$. From $2/\sqrt B$ on use $1/(Bt^4)\le1/(4t^2)$ and the second bound of~(ii). The centers $0$ give $e^{-V^2/2}/(4V^3)$. For the others the mean of $(1\pm y)^{-2}$, $y\le\frac12$, is at most $1+5y^2$, again by convexity in $y^2$. Integrate over all of $\R$ and use $\sum k^{-2}=\frac{\pi^2}6$ and $s_i\le\sqrt B$. All terms increase with $B$.
+\end{proof}
+
+\begin{lemma}\label{lem:abs3}
+Let $\mu^2\le M\le2$ and $j_2(M)=3\bigl(\frac3{144}+\frac{30M}{540}+\frac{105M^2}{2025}\bigr)$. Then
+\[
+ \E\abs U^3/\kappa\le2-\tfrac12B+\bigl(6j_0(M)-\tfrac2{15}\bigr)D+j_2(M)B^2 .
+\]
+\end{lemma}
+\begin{proof}
+Two integrations by parts in~\eqref{eq:abs} give $\abs y^3=6K\int_0^\infty(\cos ty-1+\frac12t^2y^2)t^{-4}dt$, and $\E\abs{\mathcal N}^3=2\kappa$. So $\E\abs U^3-2\kappa=6K\int_0^\infty(\Pi-N)t^{-4}dt$. For $\mu t\le\frac\pi2$ the series of $\log\cos$ gives $\Pi\le Ne^{-y}\le N(1-y+\frac{y^2}2)$ with $y=\frac{Bt^4}{12}+\frac{Dt^6}{45}$. For larger $t$ we have $\Pi-N\le\abs\Pi+N(-y+\frac{y^2}2)$. Integrate with $D\le MB$ in $y^2$, and use Lemma~\ref{lem:cos}(iii) for $\abs\Pi$.
+\end{proof}
+
+\subsection{Smoothed signs}\label{sec:smooth}
+For $0<z<1$ put $\sigma_z=zu_z$ and
+\[
+ h_z(y)=\frac{2\Phi(\sigma_zy)-1}z,\qquad\chi_z(y)=\kappa u_z\abs y-\abs{h_z(y)},\qquad
+ n_z=Kz^2(1-2z^2)u_z,\qquad c_z=\tfrac12Kz^2u_z^3 .
+\]
+As $h_z'(y)=\kappa u_ze^{-\sigma_z^2y^2/2}$, the function $\chi_z$ is even, nonnegative and increasing for $y\ge0$. For a normal variable $\E\abs{h_z(\mathcal N)}=J_z$. Put $g_0(y)=\int_0^\infty tN(t)\cos(yt)\,dt$.
+
+\begin{lemma}\label{lem:chi}
+\begin{enumerate}
+\item Let $Y=U$ or $Y=V$, with the characteristic function $\Pi_Y=\Pi$ or $\Pi_Y=\Psi$. Then
+\begin{equation}\label{eq:chi}
+ \delta\chi_z:=\E\chi_z(Y)-\E\chi_z(\mathcal N)=K\kappa u_z\int_0^\infty\bigl(N(t)-\Pi_Y(t)\bigr)\,g_0(t/\sigma_z)\,\frac{dt}{t^2} .
+\end{equation}
+If $N-\Pi_Y$ is replaced by $-\ell t^4N/24$ with a number $\ell$, the right side is $\ell n_z/24$.
+\item $g_0(y)\le\pos{1-y^2/1.5^2}$, $g_0\ge-\frac13$, $\abs{y^2g_0}\le1.8$ for $y\ge1.5$, $\abs{y^2g_0}\le2.25$ for all $y$, and $\abs{y^3g_0'}\le4.5$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By~\eqref{eq:abs}, $\pos{\abs y-c}=K\int(1-\cos(yt))\cos(ct)\,t^{-2}dt$ for $c\ge0$. Average over $c=c_0/\sigma_z$, where $c_0$ has density $c_0N(c_0)$. The left side becomes a function of $\abs y$ with derivative $1-e^{-\sigma_z^2y^2/2}$, that is $\chi_z(y)/(\kappa u_z)$. Then take the mean over $Y$. The integrand is at most $\min(\frac12\E Y^2,2t^{-2})$, so the order of integration is free. Subtract the same formula for $\mathcal N$. For the second statement insert the definition of $g_0$. As $\int_0^\infty t^2N(t)\cos(st)\,dt=\kappa^{-1}(1-s^2)e^{-s^2/2}$ and $1+\sigma_z^{-2}=z^{-2}$,
+\[
+ \kappa\int_0^\infty t^2N(t)\,g_0(t/\sigma_z)\,dt=\int_0^\infty y\Bigl(1-\frac{y^2}{\sigma_z^2}\Bigr)e^{-y^2/(2z^2)}\,dy=z^2-\frac{2z^4}{\sigma_z^2}=-z^2(1-2z^2) .
+\]
+
+(ii) Integration by parts gives $yg_0'=(1-y^2)g_0-1$. For $M=1-g_0$ the sine polynomial gives $M/y^2\ge1-\frac{y^2}3+\frac{y^4}{15}-\frac{y^6}{105}\ge\frac49$ on $[0,1.5]$. At a point where $M=1$ we have $M'=1/y>0$, so $M\ge1$ from there on. At $M=1+\varepsilon$ we have $yM'=1+\varepsilon-\varepsilon y^2$. So $M$ cannot rise above $1+\varepsilon$ once $\varepsilon y^2\ge1+\varepsilon$. With $M(2)<1.281$ this gives $M\le\frac43$, with $M(2.12)<1.288$ it gives $M\le1.288$ for $y\ge2.12$, and with $M(2.5)<1.255$ it gives $M\le1.255$ for $y\ge2.5$. Hence $y^2(M-1)\le1.8$ for $y\le2.32$, for $y\le2.5$ and for $y\le2.6$. For $y\ge2.6$ the function $M-1-1.8y^{-2}$ is negative at $2.6$, and at a zero of it the derivative is $(5.4-.8y^2)/y^3<0$. The values of $M$ follow from the sine polynomial of degree $41$. For $y\le1.5$ use $\abs{g_0}\le\int tN=1$. For the last bound put $L=y^2\cdot yg_0'$. On $y\le4$ it is checked by \code{factors.py} with alternating polynomials for $g_0$. For $y\ge4$ the logarithmic derivative $yL'$, multiplied by $y^2-1$, is $-2.5y^4+27y^2-13.5<0$ at $L=4.5$ and $6.5y^4-27y^2+13.5>0$ at $L=-4.5$, so $L$ stays between.
+\end{proof}

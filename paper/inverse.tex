@@ -1,0 +1,156 @@
+\section{Above one half: the inverse norm in polar coordinates}\label{sec:inverse}
+In Sections~\ref{sec:inverse} to~\ref{sec:bounds} let $\frac12<r\le\frac9{10}$. We prove that there is no failure at $r$. Put
+\[
+ p=\frac{1-r}2,\quad d=\sqrt p,\quad \tau=2p=1-r,\quad \Delta=2r-1,\quad m=\frac1p,\quad \eta=\frac r{2(1-p)},\quad F=\sum s_i^4 .
+\]
+Then $D^2\le B^3$. Moreover $\sinhc t=\sinh t/t$ and $\delta=\kappa-x'$ with $x'$ from Section~\ref{sec:reveal}.
+
+Let $\sigma=\sigma_r=r/\sqrt{1-r^2}$ and $\psi=rh_r$, so $\psi(y)=2\Phi(\sigma y)-1$. For a unit vector $v$ and $U=v\cdot X$ put
+\[
+ D_r(v)=\sum_Ar^{-\abs A}\widehat{\psi(U)}(A)^2=r\norm{h_r(U)}_{1/r}^2 .
+\]
+\begin{table}[ht]\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+$r$&$C_0$&$C_1$&$C_2$&$R_0$&$R_1$&$R_2$&$c$\\ \midrule
+$.50$ to $.60$&500&500&500&8170&8170&8170&7475\\
+$.60$ to $.65$&1000&480&400&16944&10576&9490&7671\\
+$.65$ to $.707$&1100&480&400&24807&14482&12998&9220\\
+$.707$ to $.75$&1500&480&400&42538&19560&17561&11121\\
+$.75$ to $.80$&2100&480&300&81978&27006&20526&11370\\
+$.80$ to $.83$&2400&450&245&136918&34677&24449&12258\\
+$.83$ to $.85$&2500&390&205&183424&36985&25660&12057\\
+$.85$ to $.875$&2600&330&165&293144&41646&28197&12086\\
+$.875$ to $.89$&2600&280&130&399634&44141&28794&11546\\
+$.89$ to $.90$&2600&250&110&511643&46437&29481&11242\\ \bottomrule
+\end{tabular}
+\par\medskip
+\caption{Bounds $C_j$ for $B$ in units of $10^{-5}$, the constants $R_j$ of Theorem~\ref{thm:inv} and the slope $c$ of Proposition~\ref{prop:caps} in units of $10^{-6}$. The intervals are closed.}\label{tab:rows}
+\end{table}
+
+\begin{theorem}\label{thm:inv}
+Let $v$ be a real unit vector with $B=\sum v_i^4\le C_j$, where $r$ and $C_j$ are in a row of Table~\ref{tab:rows}. Then
+\begin{equation}\label{eq:inv}
+ D_r(v)\le G(r)+\Bigl(\frac{rn_r}6+R_j\Bigr)B .
+\end{equation}
+\end{theorem}
+
+\subsection{The integral}
+From $\psi(y)=K\int_0^\infty e^{-s^2/(2\sigma^2)}\sin(sy)\frac{ds}s$ and the expansion of $\sin(sU)$ into products,
+\begin{equation}\label{eq:quad}
+ D_r=\frac{K^2}2\int_0^\infty\!\!\int_0^\infty e^{-\frac{s^2+t^2}{2\sigma^2}}\Bigl[\prod_i\varphi^+_i-\prod_i\varphi^-_i\Bigr]\frac{ds\,dt}{st},\qquad \varphi_i^\pm=\cos sv_i\cos tv_i\pm\frac{\sin sv_i\sin tv_i}r .
+\end{equation}
+Indeed for odd $j=\abs S$ the coefficient of $\sin(sU)$ is $(-1)^{(j-1)/2}\prod_{i\in S}\sin(sv_i)\prod_{i\notin S}\cos(sv_i)$. In the product of the coefficients for $s$ and for $t$ the prefactor is squared, and the bracket is twice the part of $\prod_i\varphi_i^+$ that is odd in $r^{-1}$. The bracket is at most a constant times $st$ near the axes, so the integral converges absolutely.
+
+By symmetry restrict to $t\le s$ and double. Put $t=as$, $0\le a\le1$, and
+\[
+ w=r^2,\quad q=\frac{2a}{1+a^2},\quad y=rq,\quad \xi=\frac{s^2+t^2}{2w} .
+\]
+In this section $w,q,y$ have this meaning. The factor of a coordinate with $s_i=u/\xi$ depends on $u$ and $q$ only. We write
+\begin{equation}\label{eq:FF}
+ F_+(u)=e^{(w-y)u}\Bigl(\cos s\cos t+\frac{\sin s\sin t}r\Bigr),\qquad F_-(u)=e^{(w+y)u}\Bigl(\cos s\cos t-\frac{\sin s\sin t}r\Bigr),
+\end{equation}
+where $s^2+t^2=2wu$ and $st=wqu$. As $ds\,dt/(st)=d\xi\,da/(2a\xi)$ and $\sum s_i=1$,
+\begin{equation}\label{eq:polar}
+ D_r=K^2\int_0^1\frac{da}{1+a^2}\int_0^\infty\frac{e^{-(1-y)\xi}\Pi_+-e^{-(1+y)\xi}\Pi_-}{q\,\xi}\,d\xi,\qquad\Pi_\pm=\prod_iF_\pm(s_i\xi) .
+\end{equation}
+
+\subsection{One factor}
+\begin{proposition}\label{prop:factor}
+Let $\frac12\le r\le\frac9{10}$, $0\le q\le1$ and
+\[
+ P=\frac{(w-y)^2}3+\frac{(1-w)y^2}6,\quad Q=\frac{8\pos{y-w}^3}{45}+\frac{(1-w)y^2\pos{7y-6w}}{45},\quad H=\frac{4w^2}3+.95y^2 .
+\]
+Let $\epsilon=.01$ for $r\le.71$, $.02$ for $r\le.8$ and $.05$ for $r\le.9$. Then for all $u\ge0$
+\begin{align}
+ \abs{F_+}&\le e^{(1-y)^2u^2/2},\qquad\abs{F_-}\le e^{(1+y)^2u^2/2},\label{eq:grow}\\
+ \abs{F_+}&\le e^{-Pu^2}+(Q+\epsilon(1-y)^3)u^3e^{(1-y)^2u^2/2},\label{eq:pos}\\
+ \abs{F_+-F_-}&\le y\bigl(\tfrac43wu^2+Hu^3\bigr)e^{(1+y)^2u^2/2} .\label{eq:diff}
+\end{align}
+\end{proposition}
+\begin{proof}
+\emph{Growth.} Put $T=(1\mp y)u$ and $a=(w\mp y)/(1\mp y)\in[-r,r]$, so $F_\pm=e^{aT}f$. The product formulas for $\cos(s\mp t)$ and $\cos(s\pm t)$ give
+\[
+ f=\frac{1+r}{2r}\cos\sqrt{2bT}-\frac{1-r}{2r}\cos\sqrt{2b'T},\qquad b=\frac{r(r+a)}{1+r},\quad b'=\frac{r(r-a)}{1-r} .
+\]
+Let $c=(r+a)/2$. Taylor polynomials of the cosine give $1-cT\le f\le1-aT+\frac{cb}6T^2$. Since $cb<1$ and $a+c\le1.8$, both $f$ and $-f$ are at most $1-aT+\frac{T^2}2\le e^{-aT+T^2/2}$.
+
+\emph{Difference.} With $\mathsf g=\sinc s\sinc t$ and $\mathsf h=\cos s\cos t$,
+\[
+ F_+-F_-=2yue^{wu}\bigl[(\mathsf g-\mathsf h)\sinhc(yu)+\mathsf g\,(\cosh(yu)-\sinhc(yu))\bigr] .
+\]
+Integrating $s\sin s$ gives $\abs{\sinc s-\cos s}\le\frac{s^2}3$, so $\abs{\mathsf g-\mathsf h}\le\frac23wu$. Comparing coefficients, $\sinhc y\le e^{y^2/6}$ and $0\le\cosh y-\sinhc y\le\frac{y^2}3e^{y^2/10}$. In the first term use $e^{wu}\le(1+wu)e^{w^2u^2/2}$ and $w^2+\frac{y^2}3\le(1+y)^2$. In the second use $wu+\frac{y^2u^2}{10}-\frac{(1+y)^2u^2}2\le\frac{w^2}2$ and $\frac23e^{.81^2/2}<.95$.
+
+\emph{The sharper bound.} For $F_+$ we have $-r\le a\le w$ and $T=(1-y)u$. Put
+\[
+ E=\frac{(w-a)^2}{6(1-w)},\quad \bar P=\frac{a^2}3+E=\frac P{(1-y)^2},\quad W=\frac{2E}{15}\cdot\frac{w-(7-6w)a}{1-w},\quad \bar R=-\frac{8a^3}{45}+W ,
+\]
+and $\bar Q=\frac8{45}\pos{-a}^3+W_+=Q/(1-y)^3$. We show
+\begin{equation}\label{eq:quart}
+ e^{aT}\abs f\le1-\bar PT^2+(\epsilon+\bar Q)T^3e^{T^2/2}\qquad(T\ge0),
+\end{equation}
+which implies~\eqref{eq:pos}. Taylor polynomials of degree eight and six in the two cosines give
+\begin{equation}\label{eq:fup}
+ f\le1-aT+\bigl(\tfrac{a^2}2-\bar P\bigr)T^2+\bigl(-\tfrac{a^3}6+a\bar P+\bar R\bigr)T^3+.00025T^4 .
+\end{equation}
+
+Let $a\ge0$. For the upper bound of $f$ subtract $(1-\bar PT^2)e^{-aT}$, with the cubic lower and quadratic upper Taylor polynomial of $e^{-aT}$. It suffices that $\bar R+(.00025+\frac12\bar Pa^2)T\le(\epsilon+\bar Q)(1-aT+\frac{T^2}2)$, and this follows from
+\begin{equation}\label{eq:disc}
+ \bigl[a(\epsilon+\bar Q)+\tfrac12\bar Pa^2+.00025\bigr]^2\le2\epsilon\bigl(\epsilon+\tfrac8{45}a^3\bigr) .
+\end{equation}
+For the upper bound of $-f$ we have $b\ge\frac{2c}3$ and hence $f\ge1-cT+\frac{(cT)^2}9-\frac{2(cT)^3}{405}$ for $T\le3$. The right side decreases in $c$. Adding $e^{-aT}-\bar PT^2e^{-aT}+\epsilon T^3e^{T^2/2-aT}$ must give a nonnegative number. For $T\ge3$ use $-f\le cT$, and $\frac c9e^{3a-4.5}+\frac{\bar P}3e^{-4.5}\le\epsilon$ suffices. The inequality~\eqref{eq:disc}, the polynomial inequality on $[0,3]$ after Taylor bounds for the exponentials, and the last inequality are checked by \code{polar.py} on $192$ intervals of $a\in[0,w]$.
+
+Let $a=-b_0<0$. Then $\bar R=\bar Q\ge\frac12\bar Pb_0$, because $\frac8{45}>\frac16$ and $\frac{2(7-6w)}{15(1-w)}>\frac12$. In $e^{b_0T}(1-\bar PT^2+\bar RT^3)$ all coefficients from degree four on are nonnegative, and the lower terms are those of~\eqref{eq:fup}. The term $.00025T^4$ is less than $\epsilon T^3e^{b_0T+T^2/2}$. For the other sign $-e^{-b_0T}f\le\pos{.45T-1}$, and $1-\bar PT^2+(.01+\bar R)T^3(1+\frac{T^2}2)\ge\pos{.45T-1}$ is checked by \code{polar.py} on $456$ squares for $(r,b_0)$.
+\end{proof}
+
+\subsection{The products and the reference}
+Zero coordinates have factor $1$. Telescoping~\eqref{eq:pos} against $\prod e^{-Ps_i^2\xi^2}$, with the products of $\abs{F_+}$ and the growth bounds~\eqref{eq:grow}, and telescoping~\eqref{eq:diff}, we get
+\begin{equation}\label{eq:prod}
+\begin{aligned}
+ \Pi_+&\le1-PB\xi^2+\tfrac12P^2B^2\xi^4+(Q+\epsilon(1-y)^3)D\xi^3e^{B(1-y)^2\xi^2/2},\\
+ \abs{\Pi_+-\Pi_-}&\le y\bigl(\tfrac43wB\xi^2+HD\xi^3\bigr)e^{B(1+y)^2\xi^2/2} .
+\end{aligned}
+\end{equation}
+Write the numerator of~\eqref{eq:polar} as
+\begin{equation}\label{eq:split}
+ \bigl(e^{-(1-y)\xi}-e^{-(1+y)\xi}\bigr)\Pi_++e^{-(1+y)\xi}(\Pi_+-\Pi_-) .
+\end{equation}
+Both parts contain a factor $y$ near $q=0$, so $1/q$ is harmless. The \emph{reference} is the expression~\eqref{eq:split} with $1-PB\xi^2$ for $\Pi_+$ and $\frac43wyB\xi^2$ for $\Pi_+-\Pi_-$.
+
+\begin{lemma}\label{lem:ref}
+The integral~\eqref{eq:polar} of the reference is $G(r)+\frac{rn_r}6B$.
+\end{lemma}
+\begin{proof}
+We return to $s,t$. With $\Sigma=s^2+t^2$ and $\omega=st$ the factors $\varphi_i^\pm e^{(\Sigma/2\mp\omega/r)s_i}$ have the expansion $1+[-\frac{\Sigma^2}{12}+\frac{\omega^2}6-\frac{\omega^2}{2w}\pm\frac{\Sigma\omega}{3r}]s_i^2+\dots$, and these coefficients are $-P\xi^2$ and $-(P+\frac43wy)\xi^2$. So the reference integral is
+\[
+ \frac{K^2}2\iint e^{-\Sigma/(2w)}\Bigl[2\sinh\frac\omega r+B\Bigl(-\frac{\Sigma^2}{12}+\frac{\omega^2}6-\frac{\omega^2}{2w}\Bigr)2\sinh\frac\omega r+B\frac{\Sigma\omega}{3r}2\cosh\frac\omega r\Bigr]\frac{ds\,dt}{st} .
+\]
+Expand in powers of $\omega/r$. As $\int_0^\infty s^{j-1}e^{-s^2/2w}ds=r^j(j-2)!!\sqrt{\pi/2}$, the terms are at most a polynomial in $j$ times $r^j$, and we may integrate one by one. The factors $s^2$, $s^4$ multiply the integral by $jw$, $j(j+2)w^2$. So the term of odd degree $j$ is $\gamma_jr^j[1+B(\frac{j^2w}6-\frac{j(j+2)w^2}6)]$ with $\gamma_j$ as in~\eqref{eq:gam}, and
+\[
+ \sum\gamma_jz^{j-1}=J_z,\quad\sum j\gamma_jz^{j-1}=Ku_z,\quad\sum j(j-1)\gamma_jz^{j-1}=2c_z .
+\]
+The sum of the linear terms is $\frac r6[w(Ku_r+2c_r)-w^2(3Ku_r+2c_r)]=\frac{rn_r}6$, because $2c_r(1-w)=Kwu_r$.
+\end{proof}
+
+\subsection{The error}
+Let $B\le C\le.03$ and, for $j=1,2,3$,
+\[
+ \J_j=\sum_{i=0}^2\frac{(j+2i)!}{i!}\Bigl(\frac C2\Bigr)^i+\frac{(j+6)!\,C^3}{48\,(.74)^{j+7}}+e^{-.3848/C}\frac{(1.4/C)^{j+1}}{j+1} .
+\]
+Then $\int_0^Tu^je^{-u}(e^{Bu^2/2}-1)du\le\J_j-j!$ for $T\le1.4/B$: through $.52/B$ expand to second order with remainder $\frac{B^3u^6}{48}e^{.26u}$, and from there on the convex exponent $-u+\frac B2u^2$ is at most $-.3848/B$.
+
+Integrate~\eqref{eq:prod} over $\xi\le T:=1.4/(B(1+y))$. In the first term with $D$ write $e^{-(1-y)\xi}-e^{-(1+y)\xi}=\xi\int_{1-y}^{1+y}e^{-u\xi}du$ and increase $1-y$ to $u$ in the growing exponential. By $D\le B^{3/2}$ the error, divided by $B$, is at most
+\begin{equation}\label{eq:Rin}
+\begin{aligned}
+ R_{\rm in}={}&\sqrt C\Bigl[\Bigl(\frac\epsilon{(1+y)^3}+\frac Q{(1-y^2)^3}\Bigr)\frac{2r(3+y^2)\J_3}3+\frac{rH\J_2}{(1+y)^3}\Bigr]\\
+ &+\frac{24CrP^2(1+y^2)}{(1-y^2)^4}+\frac{4rw(\J_1-1)}{3(1+y)^2} .
+\end{aligned}
+\end{equation}
+For $\xi\ge T$ let $a_0=1-w-(r-w)q$. Before scaling, $\abs{\varphi^\pm}\le1+(r-w)qu$ and $\abs{\varphi^+-\varphi^-}\le2yu$. So the numerator is at most $2\min(1,y\xi)e^{-a_0\xi}$, and the negative part of the reference is at most $PB\xi^2e^{-(1-y)\xi}\min(1,2y\xi)$. The error divided by $B$ is at most
+\begin{equation}\label{eq:Rout}
+ R_{\rm out}=\min\Bigl(2r,\frac2{qT}\Bigr)\frac{e^{-a_0T}}{a_0B}+\frac{Pe^{-zT}}z\min\Bigl(2r\Bigl(T^2+\frac{2T}z+\frac2{z^2}\Bigr),\frac{T+1/z}q\Bigr),\quad z=1-y .
+\end{equation}
+Since $a_0T>2$, this increases with $B$ and we may put $B=C$. This proves~\eqref{eq:inv} with
+\begin{equation}\label{eq:R}
+ R(r,C)=K^2\int_0^1(R_{\rm in}+R_{\rm out})\,\frac{da}{1+a^2} .
+\end{equation}
+The integrand is positive and elementary. The program \code{polar.py} bounds the integral from above in intervals of $r$ of length at most $.005$, by $64$ equal intervals of $a$ with every monotone quantity taken at the unfavorable end. This gives the constants of Table~\ref{tab:rows}, and Theorem~\ref{thm:inv} is proved. Below we use the bounds for the single intervals.\qed

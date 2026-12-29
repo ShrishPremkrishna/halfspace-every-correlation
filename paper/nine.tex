@@ -1,0 +1,42 @@
+\section{The comparison at nine tenths}\label{sec:nine}
+In this section $q=\frac9{10}$, and $p=\frac1{20}$, $e=\sqrt p$. We use the predictor at correlation $q$ to bound $\varepsilon(q)$ from above. Let $Y_i=X_i\one_{i\in I}/e$ be as in Section~\ref{sec:reveal} for this $p$, $V=v\cdot Y$, $g=\sgn_0V$ and
+\[
+ Q_S=\E g\prod_{i\in S}Y_i,\qquad y=\E\abs V .
+\]
+We may take $v_i\ge0$. Put
+\[
+\begin{gathered}
+ y_0=\kappa-.126\,\frac Bp,\qquad h=\frac1p\Bigl(\kappa B+\sqrt{b^3(K-y_0^2)}\Bigr),\\
+ w=\tfrac\kappa6\bigl(3y_0-\sqrt{3+17B}-(1+p)h\bigr)-\sqrt{(1-y_0^2)(.02+p^2(1-K))},\qquad
+ \varepsilon_*(b)=\frac{2e}q\bigl(J_e-\kappa y_0-pw\bigr).
+\end{gathered}
+\]
+\begin{proposition}\label{prop:nine}
+Under failure at some $r<\frac12$, and for $b\le.28$, $\varepsilon(q)\le\varepsilon_*(b)$. The function $\varepsilon_*$ is positive and nondecreasing on $[0,.28]$, and $R_6(q,\varepsilon_*(b))<\mathcal L(b)$ for $.13\le b\le.28$. So $b<.13$.
+\end{proposition}
+\begin{proof}
+\emph{The predictor.} By Lemma~\ref{lem:three}, $\frac12(1-S_q(f))\ge\E fg=\sum_je^j\ip{f_j}{Q_j}$. Here $\ip{f_1}{Q_1}=xy$. Divide by $e$ and use $\frac12(1-G(q))=G(e)$:
+\begin{equation}\label{eq:ninea}
+ J_e-\frac{q\,\varepsilon(q)}{2e}\ge xy+\sum_{j\ge3}e^{j-1}\ip{f_j}{Q_j} .
+\end{equation}
+As in~\eqref{eq:pred}, $\norm{Q_1}\le\kappa$. By Bessel's inequality and $\ip v{Q_1}=y$, $\sum_{j\ge3}\norm{Q_j}^2\le1-y^2$.
+
+\emph{The first moment: $y\ge y_0$.} All characteristic factors are positive. With weights $s_i$ in the inequality of means, $\prod_i(1-p+p\cos(tv_i/e))\le\sum_is_i\exp\{-\rho_i(1-\cos(t/\sqrt{\rho_i}))\}$, $\rho_i=p/s_i$. The $i$th term is the characteristic function of $Z/\sqrt{\rho_i}$, where $Z$ is a sum of a Poisson number of mean $\rho_i$ of independent signs. By~\eqref{eq:abs}, $y\ge\sum s_i\E\abs{Z}/\sqrt{\rho_i}$. Marking one sign gives $\E\abs Z=\rho(\Pr(Z=0)+\Pr(Z=1))$, and by Fourier inversion
+\[
+ \frac{\E\abs Z}{\sqrt\rho}=\frac{\sqrt\rho}\pi\int_0^\pi(1+\cos z)e^{-\rho(1-\cos z)}dz=K\int_0^\infty\sqrt{\pos{1-\tfrac{t^2}{4\rho}}}\,N(t)\,dt ,
+\]
+an increasing function of $\rho$. It is at least $\kappa-.126/\rho$: for $\rho\ge4$ by $\sqrt{\pos{1-a}}\ge1-\frac a2-\frac{a^2}2$, for $\rho\le4$ from the power series of the first integral on $91$ intervals (\code{tilt.py}). Since $\sum s_i/\rho_i=B/p$, this is the claim.
+
+\emph{The cubic part of $f$.} Failure and $\varepsilon_1\ge0$ give $W_3\le(J_r-K)/r^2\le4(J-K)$. As $6\ip{f_3}{H_3}/\kappa=(3-2B)x-\E fU^3$ and $\norm{H_3}^2=\frac K6(1-3B+2D)$, Lemma~\ref{lem:abs3} with $M=.28$ gives
+\[
+ \norm{F_3}^2\le4(J-K)-\frac K6+\frac K3\bigl[(1+6j_0-\tfrac2{15})M+j_2M^2\bigr]M^2<.02 .
+\]
+
+\emph{The cubic part of $g$.} For $v_i>0$ let $c_i=v_i/e$, $V_i=V-v_iY_i$, $P_i=\Pr(\abs{V_i}<c_i)+\frac12\Pr(\abs{V_i}=c_i)$ and $A_i=\E\pos{c_i-\abs{V_i}}$. Conditioning on $V_i$ gives $Q_{\{i\}}=eP_i$ and $\E\abs VY_i^2=y+(1-p)A_i$. Expanding $V^3$ with $Y_i^3=Y_i/p$, we get
+\begin{equation}\label{eq:cubeid}
+ \frac6\kappa\ip{H_3}{Q_3}=3y-\E\abs V^3+\sum_is_i\bigl(3(1-p)A_i-2c_iP_i\bigr) .
+\end{equation}
+Moreover $3A_i\ge c_iP_i$. In fact $V_i$ has the law of a difference $Z'-Z''$ of two independent copies of a sum, because $p\le\frac12$. The tent $\pos{c-\abs t}$ is the overlap of two intervals of length $c$. So $\E\pos{c-\abs{V_i+a}}$ is an integral $\int h(z)h(z+a)dz$ and largest at $a=0$, and the three tents with centers $-c,0,c$ have sum at least $c$ on $[-c,c]$. Hence the sum in~\eqref{eq:cubeid} is at least $-(1+p)\sum s_ic_iP_i=-\frac{1+p}p\sum v_i^3Q_{\{i\}}$. The vectors $(v_i^3)$ and $Q_1$ have the components $B$ and $y$ along $v$, and orthogonal parts of norms at most $\sqrt D$ and $\sqrt{K-y_0^2}$. With $D\le b^3$, $y\le\kappa$ and $\E\abs V^3\le(\E V^4)^{1/2}=(3+17B)^{1/2}$, the right side of~\eqref{eq:cubeid} is at least $3y_0-\sqrt{3+17B}-(1+p)h$.
+
+\emph{The bound.} In~\eqref{eq:ninea} write $f_3=H_3+F_3$ and apply the Cauchy--Schwarz inequality to $F_3$ and all higher degrees together. After division by $p=e^2$ this costs at most $[(1-y^2)(.02+p^2(1-K))]^{1/2}$. With $x\ge\kappa$ and $y\ge y_0>0$ we get $\varepsilon(q)\le\varepsilon_*(b)$. As $b$ grows, $y_0$ decreases and $h$ increases, so $\varepsilon_*$ does not decrease. The number $\varepsilon_*(0)$ is positive. The last inequality is checked on $16$ intervals of $b$ by \code{tilt.py}, with $\varepsilon_*$ at the right end, and contradicts Theorem~\ref{thm:tilt} and Lemma~\ref{lem:secant} with $n=6$.
+\end{proof}

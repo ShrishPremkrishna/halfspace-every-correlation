@@ -1,0 +1,96 @@
+\section{Two squares at once}\label{sec:squares}
+By Proposition~\ref{prop:caps} we now have $B\le C$ and $\kappa\le x\le\kappa+cB$, where $C=C_2$ and $c$ are from a row of Table~\ref{tab:rows}, and also~\eqref{eq:keep}. Put
+\[
+ \alpha=\frac{u_d}{2u_r}=d,\qquad\beta=\frac{u_d}{2u_{1/2}},\qquad\rho=\frac{(\tau/r)^2}{4\alpha\beta} .
+\]
+Let $H$ be the vector~\eqref{eq:H}. For $0<z<1$ let $H_z$ have the coefficients $z^{j-1}H_S$, and let $L_z=J_z-\norm H_z^2$. By~\eqref{eq:gam}, $J_z$ would be $\norm H_z^2$ if no index occurred twice in the powers of $\sum s_i$. So $L_z\ge0$ is the loss from repeated indices. Put
+\[
+\begin{aligned}
+ T_f&=h_d(U)-2\alpha h_r(U),&\fa&=T_f-(H_d-2\alpha H_r),\\
+ T_g&=h_d(V)-2\beta h_{1/2}(V),&\fb&=T_g-(H_d-2\beta H_{1/2}).
+\end{aligned}
+\]
+
+\begin{lemma}\label{lem:sign}
+$T_f$ has the sign of $U$ and $T_g$ the sign of $V$, or they vanish. Moreover $\abs{T_f}=2\alpha\chi_r(U)-\chi_d(U)$ and $\abs{T_g}=2\beta\chi_{1/2}(V)-\chi_d(V)$.
+\end{lemma}
+\begin{proof}
+As $2\alpha u_r=2\beta u_{1/2}=u_d$, the derivative of $h_d-2\alpha h_r$ is $\kappa u_d(e^{-\sigma_d^2y^2/2}-e^{-\sigma_r^2y^2/2})\ge0$ since $d<r$. The same holds with $\frac12$ for $r$, since $d<\frac12$. The linear terms cancel in the second statement.
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+Let $F=f-H$ and $Q=g-H$. Failure implies
+\begin{equation}\label{eq:two}
+\begin{aligned}
+ 0\le{}&L_d-\alpha L_r-\beta L_{1/2}+\bigl[2\alpha\,\delta\chi_r-\delta\chi_d\bigr]_U+\bigl[2\beta\,\delta\chi_{1/2}-\delta\chi_d\bigr]_V-\ip H{\fa+\fb}\\
+ &+\ip{CF}Q-\alpha\norm F_r^2-\beta\norm Q_P^2-\ip\fa F-\ip\fb Q ,
+\end{aligned}
+\end{equation}
+where the index says for which variable $\delta\chi$ is taken. It also implies
+\begin{equation}\label{eq:two'}
+\begin{aligned}
+ 0\le{}&L_d-\beta L_{1/2}+\kappa u_dcB-[\delta\chi_d]_U+\bigl[2\beta\,\delta\chi_{1/2}-\delta\chi_d\bigr]_V-\ip H{\fa'+\fb}\\
+ &+\ip{CF}Q-\alpha\norm{F'}_r^2-\beta\norm Q_P^2-\ip{\fa'}F-\ip\fb Q ,
+\end{aligned}
+\end{equation}
+where $\fa'=h_d(U)-H_d$ and $F'=f-E$, $E_S=r^{1-j}\widehat{h_r(U)}(S)$.
+\end{proposition}
+\begin{proof}
+Add the inequalities~\eqref{eq:three} with multipliers $1,\alpha,\beta$:
+\[
+ 0\le\ip{Cf}g-J_d+\alpha(J_r-\norm f_r^2)+\beta(J_{1/2}-\norm g_P^2) .
+\]
+Insert $f=H+F$, $g=H+Q$. The terms without $F,Q$ are $-L_d+\alpha L_r+\beta L_{1/2}$. The terms linear in $F$ are
+\[
+ \ip{H_d-2\alpha H_r}F=\ip{T_f-\fa}{f-H}=\E fT_f-(\norm H_d^2-2\alpha\norm H_r^2)-\ip H\fa-\ip\fa F .
+\]
+Here $\E fT_f\le\E\abs{T_f}$, and by Lemma~\ref{lem:sign} and $\E\abs{T_f(\mathcal N)}=J_d-2\alpha J_r$ this is $J_d-2\alpha J_r+[2\alpha\delta\chi_r-\delta\chi_d]_U$. With $J_z-\norm H_z^2=L_z$ the linear terms contribute $L_d-2\alpha L_r$. The terms linear in $Q$ are treated in the same way. The sum is~\eqref{eq:two}.
+
+By~\eqref{eq:keep} we may add $\alpha(2\kappa u_rcB-\norm{h_r(U)}_{1/r}^2+J_r-2[\delta\chi_r]_U)\ge0$ to the right side of~\eqref{eq:two}. This gives~\eqref{eq:two'}. In fact $2\alpha\kappa u_r=\kappa u_d$, the terms in $\delta\chi_r$ cancel, and by $\norm f_r^2-2\ip f{h_r(U)}+\norm{h_r(U)}_{1/r}^2=\norm{F'}_r^2$ the remaining difference vanishes.
+\end{proof}
+
+In the second version no error of the pairing of $H$ with $h_r(U)$ has to be bounded. The slope $c$ and the norm of $F'$ take its place. But the test $h_d(U)$ is not a difference and its errors do not contain the factor $\Delta$, so this version is useful only for $\Delta$ away from $0$. We use~\eqref{eq:two} for $r\le.635$ and~\eqref{eq:two'} for $r\ge.635$, where $\Delta\ge.27$.
+
+\subsection{Completing the squares}
+An index $+$ denotes the pure coefficients of degree at least $3$, an index $0$ all pure ones, $*$ the mixed ones and $1$ those of degree one. Write $\norm b_{P^{-1}}^2=\sum2^{j-1}\eta^{-k}b_{S,T}^2$.
+
+\begin{lemma}\label{lem:complete}
+The second line of~\eqref{eq:two} is at most
+\begin{equation}\label{eq:sq}
+ (x-\kappa)\norm{\fa_1}+\frac{\norm{\fa_+}_{1/r}^2}{4\alpha}+\frac{\bigl(\norm{\fb_0}_2+\norm{\mathsf a^\circ}_2/(2\alpha)\bigr)^2}{4\beta(1-\rho)}+\frac{\norm{\fb_*}_{P^{-1}}^2}{4\beta},
+\end{equation}
+where $\mathsf a^\circ_S=(d/r)^{j-1}\fa_S$ for $j\ge3$ and $0$ otherwise, and $\rho<1$. The second line of~\eqref{eq:two'} is at most
+\begin{equation}\label{eq:sq'}
+ (x-\kappa)\norm{\fa'_1}+e\omega+\frac{(\omega+q)^2}{4\beta}+\frac{k^2\bigl(e+(q+\omega)/(2\beta)\bigr)^2}{4\alpha-k^2/\beta}+\frac{\norm{\fb_*}_{P^{-1}}^2}{4\beta},
+\end{equation}
+with $k=\frac\tau r$, $e=\norm{\fa'_+}_{1/\tau}$, $q=\norm{\fb_0}_2$ and $\omega=\norm{(E-H)_+}_\tau$.
+\end{lemma}
+\begin{proof}
+In degree one $F_1=(x-\kappa)v$, and $\ip{F_1}{Q_1}=(x-\kappa)(x'-\kappa)\le0$. For~\eqref{eq:sq} maximize first in $F_+$. This adds $\norm{CQ_+-\fa_+}_{1/r}^2/(4\alpha)$. Its quadratic part in $Q$ is at most $\beta\rho\norm{Q_0}_P^2$, because $(d^2/r)^{j-1}=(\frac\tau r)^{j-1}2^{1-j}$ and $j\ge3$. Then maximize in $Q$. By $4\alpha\beta=\sqrt{3p/(1-p)}$ one finds
+\[
+ \rho^2=\frac{(1-\Delta)^3(3+\Delta)}{3(1+\Delta)^4}<1 .
+\]
+For~\eqref{eq:sq'} put $F_+=F'_++(E-H)_+$ and $l=\norm{F'}_r$. As $\norm{F_+}_\tau\le\omega+kl$ and $\ip{CF_+}{Q}\le\norm{F_+}_\tau\norm{Q_0}_P$, by $d^{2(j-1)}=\tau^{j-1}2^{1-j}$, the terms are at most $e(\omega+kl)+\frac1{4\beta}(q+\omega+kl)^2-\alpha l^2$ and those of the mixed part. Maximize in $l$. The denominator is positive since $\rho<1$.
+\end{proof}
+
+\subsection{The signed terms}\label{sec:signed}
+Let $l=1$ for $U$ and $l=m=\frac1p$ for $V$. The fourth cumulant is $(l-3)B$ in both cases.
+
+\begin{proposition}\label{prop:signed}
+Replace $L_z$ by $c_zB$, $\delta\chi_z$ by $\frac{l-3}{24}n_zB$ and $\ip H{h_z-H_z}$ by $-\frac{l-3}{24}(n_z+6c_z)B$. Then the first lines of~\eqref{eq:two} and of~\eqref{eq:two'}, the latter without $\kappa u_dcB$, both become
+\begin{equation}\label{eq:S}
+ \cS B=\frac{m-1}4(c_d-2\beta c_{1/2})B=-\frac{Ku_dm\Delta}{24}B .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The scalar terms and the pairings with $H$ have opposite signs, so all $n_z$ cancel. For $U$ there remains $-\frac12(c_d-2\alpha c_r)$ in the first case and $-\frac12c_d$ in the second, for $V$ in both cases $\frac{m-3}4(c_d-2\beta c_{1/2})$. Add $c_d-\alpha c_r-\beta c_{1/2}$ or $c_d-\beta c_{1/2}$. The terms with $c_r$ cancel. Finally $c_d-2\beta c_{1/2}=\frac12Ku_d(\frac p{1-p}-\frac13)=-\frac{Ku_d\Delta}{6(1-p)}$.
+\end{proof}
+The three replacements are the terms of first order in $B$. For $L_z$ a pair of draws coincides with probability $B$, and $\sum\binom j2\gamma_jz^{j-1}=c_z$. For $\delta\chi_z$ see Lemma~\ref{lem:chi}(i). For the third expand~\eqref{eq:coef} below: the integrand for a set $S$ has the first-order term $(l-3)(\frac{B\xi^4}{24}-\frac{\xi^2}6\sum_{i\in S}s_i)$, the mean of $\sum_Ss_i$ over $j$ draws is $jB$, and the Gaussian moments give
+\[
+ \frac{l-3}{24}\sum_j\gamma_jz^{j-1}\bigl[j(j+2)z^4-4j^2z^2\bigr]=\frac{l-3}{24}\bigl[z^4(3Ku_z+2c_z)-4z^2(Ku_z+2c_z)\bigr]=-\frac{l-3}{24}(n_z+6c_z).
+\]
+
+So there is no failure at $r$ if, for $r$ in the respective range, the errors made in these replacements, the squares in Lemma~\ref{lem:complete} and in the second case $\kappa u_dcB$ are together less than
+\begin{equation}\label{eq:avail}
+ \frac{Ku_dm}{24}\,\Delta B .
+\end{equation}
