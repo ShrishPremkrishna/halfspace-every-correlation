@@ -23,7 +23,7 @@ This is the inequality conjectured by [Gopi](https://gopisivakanth.github.io/fil
 
 **Inputs.** For a halfspace of mean zero the squared first coefficients have sum at least 2/π ([proof](https://github.com/ShrishPremkrishna/halfspace-two-over-pi)), and the weight of degrees one and three is at least 7/(3π) ([proof](https://github.com/ShrishPremkrishna/halfspaces-degree-three)). The second one is used only for r < 1/2.
 
-**What it does not say.** For fixed odd n ≥ 5, majority does not have the smallest stability among the halfspaces on n bits at every r, by examples of Gopi.
+**What it does not say.** Theorem 1.1 compares with the limit of majorities, not with majority on n bits. For every odd n ≥ 5 there are halfspaces with smaller stability than majority on n bits at small r (Gopi, Section 3.2).
 
 **Calculations.** The proof uses eight programs in exact arithmetic in `checks`: `tilt.py`, `small.py`, `scalar.py` and `finite.py` (with `arith.py` and the certificate `finite.jsonl`) below one half, `polar.py`, `shrink.py`, `factors.py` and `dual.py` above. They need Python 3.10 or later and nothing else, and take about half a minute together. `make check` runs them, compares the tables of the paper with their output, looks up the Lean names of claims.md and tests the displayed formulas on examples. `make pdf` builds the paper.
 
