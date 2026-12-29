@@ -344,8 +344,8 @@ def formulas():
         return right/left if left > 0 else C
 
     def Xi(r, C):
-        s = r*u_(r); R, T, V = pi/(2*C**.25), 1.4/sqrt(C), 2/sqrt(C)
-        F = K**4*(exp(-.33*R*R)/(.66*R)+exp(-.156*T*T)/(.312*T))+exp(-V*V/2)/(4*V**3)+sqrt(2*pi)/24*C*(1+5*sqrt(C)/pi**2)
+        s = r*u_(r); R, T, V = sqrt(9.869)/(2*C**.25), 1.4/sqrt(C), 2/sqrt(C)
+        F = K**4*(exp(-.33*R*R)/(.66*R)+exp(-.156*T*T)/(.312*T))+exp(-V*V/2)/(4*V**3)+sqrt(2*pi)/24*C*(1+5*sqrt(C)/9.869)
         z = 1.5*s; I = k0*quad(lambda t: t**4*(1-t*t/z**2)*exp(-t*t/2), 0, z)
         return k0*(.035*sqrt(C)*I+5*C/288)+1.8*K*s*s*F
 
@@ -467,8 +467,8 @@ def analysis():
         M = mu*mu
         if M <= .4: ok(tail, (K**5*exp(-pi*pi/(8*M))/sqrt(M)+sqrt(2*pi)/90*(1+28.4*M/pi**2))*D, "cos (iii)")
         if B <= .026:
-            R, T, V = pi/(2*B**.25), 1.4/sqrt(B), 2/sqrt(B)
-            ok(tail/B, K**4*(exp(-.33*R*R)/(.66*R)+exp(-.156*T*T)/(.312*T))+exp(-V*V/2)/(4*V**3)+sqrt(2*pi)/24*B*(1+5*sqrt(B)/pi**2), "cos (iv)")
+            R, T, V = sqrt(9.869)/(2*B**.25), 1.4/sqrt(B), 2/sqrt(B)
+            ok(tail/B, K**4*(exp(-.33*R*R)/(.66*R)+exp(-.156*T*T)/(.312*T))+exp(-V*V/2)/(4*V**3)+sqrt(2*pi)/24*B*(1+5*sqrt(B)/9.869), "cos (iv)")
     for u in (.7, 2.):          # the absolute moments of degree three, five and seven
         for j in (3, 5, 7):
             f = lambda t: (cos(t*u)-sum((-1)**i*(t*u)**(2*i)/factorial(2*i) for i in range((j+1)//2)))/t**(j+1)

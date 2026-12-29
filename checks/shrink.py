@@ -151,11 +151,11 @@ def xi(R,C):
     for i in range(22,-1,-1):
         b=Q(2,factorial(i)*(2*i+5)*(2*i+7))+b*u
     near=k*(Q('.035')*h*h*hi(k*a**5*b)+5*C/288)
-    r=pi/(2*h)
+    r=root(Q('9.869'))/(2*h)
     t=Q('1.4')/sqrt(C)
     v=2/sqrt(C)
     tail=(2/pi)**4*(expneg(Q('.33')*r*r)/(Q('.66')*r)+expneg(Q('.156')*t*t)/(Q('.312')*t))
-    tail+=expneg(v*v/2)/(4*v**3)+sqrt(2*Pi)*C*(1+5*sqrt(C)/pi**2)/24
+    tail+=expneg(v*v/2)/(4*v**3)+sqrt(2*Pi)*C*(1+5*sqrt(C)/Q('9.869'))/24
     assert 3*h*s<pi
     return hi(near+Q('1.8')*K*s*s*tail)
 

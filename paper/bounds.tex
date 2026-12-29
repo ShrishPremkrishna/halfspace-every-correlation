@@ -28,9 +28,9 @@ Factor $e^{-y/(2p)}$ out of $W$ and use $e^v\ge1+v$ for $v=\frac{\Delta\theta y}
 \begin{equation}\label{eq:neg}
  W_-\le e^{-y/(2p)}\bar H\pos{1-\frac y{\bar X}},\qquad\bar H=\frac\theta{dz(1-p)(z+dL)},\quad\bar X=\frac{2pz^3\bar H}{L\theta}\le.51 .
 \end{equation}
-As $e^{qy/2}e^{-y/(2p)}=e^{-Ey/(2p)}\le1$ if $E\ge0$, the moments of $W_-$ are then at most $\frac{2K\bar H\bar X^{(k+1)/2}}{(k+1)(k+3)}$. Adding this once or twice to~\eqref{eq:rec} bounds the moments of $W_+$ and of $\abs W$. The moments of $\abs W$ also satisfy
+As $e^{qy/2}e^{-y/(2p)}=e^{-Ey/(2p)}\le1$ if $E\ge0$, the moments of $W_-$ are then at most $\frac{2K\bar H\bar X^{(k+1)/2}}{(k+1)(k+3)}$. Adding this once or twice to~\eqref{eq:rec} bounds the moments of $W_+$ and of $\abs W$. Let $\bar I_k(q)$ be the resulting bound of $I_k(q;\abs W)$: the moment~\eqref{eq:rec} plus twice the bound for $W_-$ for a pair, and $I_k$ itself for the single weight. These bounds, which alone are used, satisfy
 \begin{equation}\label{eq:ratio}
- I_{k+2}(q;\abs W)\le(k+4)\frac{z^2}AI_k(q;\abs W)\qquad(k\ge14,\ q\ge0) .
+ \bar I_{k+2}(q)\le(k+4)\frac{z^2}A\bar I_k(q)\qquad(k\ge14,\ q\ge0) .
 \end{equation}
 For a pair the first Gaussian moment divided by the second is at least $L(1+\frac{\Delta\theta}{pA})^{k/2}$. Since $L\ge.85$ and $1-L\le.181\frac{\Delta\theta}{pA}$, the moment~\eqref{eq:rec} is at least $.4k\frac\theta{pA}$ times the second one, and the last term in~\eqref{eq:rec} for $k+2$ is at most $\frac{(k+1)p}{.4kE}I_k\le3\frac{z^2}AI_k$. The added moment of $W_-$ grows by at most $\bar X$.
 
@@ -73,7 +73,7 @@ where $U_j^2=8A_j^2+\frac87E_j$ and
  l=m:&A_j=\frac{\sqrt Cm}{24}e^{mCy_0^2/24}I_{j+3},&E_j=\bigl(aI_{j+1}+.1\sqrt C\,I_{j+3}\bigr)^2\bigl[j\sqrt C+j(j-1)C\bigr].
 \end{array}
 \]
-Here $I_k(q)$ means $I_k(q;\abs W)$, $I_k=I_k(0)$ and $\bar A=1+\sqrt C(e^{2y_0\sqrt C/3}-1)$.
+Here and in~\eqref{eq:mixed} $I_k(q)$ means the bound $\bar I_k(q)$, $I_k=I_k(0)$ and $\bar A=1+\sqrt C(e^{2y_0\sqrt C/3}-1)$.
 
 \begin{proof}
 For $\xi\le R_0$ we have $\sqrt By\le\sqrt Cy_0$ and $By^2\le Cy_0^2$. With $a_S=\sum_Ss_i$, Lemma~\ref{lem:fac} gives $-.17By^2\le G_S-1\le\frac{a_Sy}3e^{a_Sy/3}$ for $l=1$ and $-(a+.1\sqrt Cy)a_Sy\le G_S-1\le\frac{mBy^2}{24}e^{mCy_0^2/24}$ for $l=m$. The weights $j!\prod_Ss_i$ come from $j$ independent draws, and all sequences may be admitted. Then $\E a_S^2=jD+j(j-1)B^2$. With the exponential, a draw that is not marked has mean at most $1+\sqrt B(e^{2y\sqrt B/3}-1)\le\bar A$ by the secant on $[0,\sqrt B]$, and marked ones have $s_i\le\sqrt B$. Use Minkowski's inequality for the integral in $\xi$ and $(A+\sqrt E)^2\le8A^2+\frac87E$. For $\xi\ge R_0$ the squared norm of the vector of products is at most $e^{qy}$, for both the actual and the reference part, since $1+(q-1)\sin^2\sqrt w$ and $1+(q-1)p\sin^2\sqrt{mw}$ are at most $1+(q-1)w$. Finally $1/\sqrt B\le y/(\sqrt Cy_0)$ there, and the integral starts at $\xi_0$ at least.

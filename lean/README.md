@@ -14,6 +14,8 @@
 
 [Solution.lean](Solution.lean) proves `comparison` from `firstTwoLevels` and `firstFourLevels`, which alone need the other two packages, and the corollaries from `comparison`. It refutes `atZero`. [Final.lean](Final.lean) puts in the two theorems.
 
+AI systems wrote this proof. No person has checked it.
+
 | Folder | Content |
 |---|---|
 | `Below/` | the proof for 0 < r ≤ 1/2. [Below/One/Interfaces.lean](Below/One/Interfaces.lean) states its parts with their constants, [Below/Main.lean](Below/Main.lean) puts them together with the other two ranges. `Below/Tilt` is the remainder at one half, `Below/Nine` the comparison at 9/10, `Below/Copy` the interpolation, the square on a noisy copy and the Hermite tests, `Below/Small` the range of small fourth sums, `Below/Grid` and `Below/Price` the middle range with its finite list |

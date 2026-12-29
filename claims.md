@@ -1,6 +1,6 @@
 # From the paper to the Lean statements
 
-This index goes through the paper in order. It names for each statement the Lean declarations that prove it and compares hypotheses and constants. Every theorem, proposition, lemma and corollary of ours is proved in Lean, in the form given here, from three theorems of other papers, which are the first rows below. Results of others that we only cite are not proved here, and the outputs of the programs in `checks` are not either: Lean proves the inequalities for which they are used by lists of its own, unless a row says that the list is the same.
+This index goes through the paper in order. It names for each statement the Lean declarations that prove it and compares hypotheses and constants. Every theorem, proposition, lemma and corollary of ours is proved in Lean, in the form given here, from three theorems of other papers, which are the first rows below. Results of others that we only cite are not proved here, except where a row says so, and the outputs of the programs in `checks` are not either: Lean proves the inequalities for which they are used by lists of its own, unless a row says that the list is the same.
 
 Names are relative to `Every`, except those of the files Challenge, Solution, Final and of the folder Vote, which are relative to `EveryCorrelation`, and `ErasureStatement`. The column File gives files of the folder [lean](lean/README.md) without `.lean`. `make check` looks up the names there. A definition such as `Band.Mask` states a proposition, and the theorem named beside it proves it.
 
@@ -57,7 +57,7 @@ Notation: κ is `k0`, G is `Erasure.G`, B is `B4 v`, for the sign `Band.BB a`, b
 | Lemma 2.2(i) | `Band.prod_upper`, `Band.prod_near6`, `Band.prod_three` | Band/Near, Band/Fifteen/Third, Band/Fifteen/Factor3 | same up to μt = π/2. Beyond it inside the proofs that use it |
 | Lemma 2.2(ii) | `Band.prod_086`, `Analytic.prod_far` | Band/Mid, Erasure/Analytic/AbsMean | same |
 | Lemma 2.2(iii) | `Band.Tl_int` | Band/Seven/Tail4 | same, for the majorant of (ii) |
-| Lemma 2.2(iv) | `Band.far_point`, `Band.farb_sum`, `Band.maj_int` | Band/Chi/Tail, Band/Chi/Sum | inside, with 9.869 for π² |
+| Lemma 2.2(iv) | `Band.far_point`, `Band.farb_sum`, `Band.maj_int` | Band/Chi/Tail, Band/Chi/Sum | inside |
 | Lemma 2.3 | `Band.abs3` | Band/Seven/Abs | same |
 | Lemma 2.4(i) | `Band.Dual.Sig.xo_RA`, `Band.Dual.Sig.xs_RA`, `Band.Dual.Sig.RA_main` | Band/Dual/Signed/Gap | same |
 | Lemma 2.4(ii) | `Band.gam_le`, `Band.gam_ge`, `Band.gam_far`, `Band.Dual.Sig.gam_sq`, `Band.Dual.Sig.dgam_up`, `Band.Dual.Sig.dgam_low` | Band/Mult, Band/Dual/Signed/Kernel | same |
@@ -125,8 +125,8 @@ Notation: κ is `k0`, G is `Erasure.G`, B is `B4 v`, for the sign `Band.BB a`, b
 | Proposition 8.2, (8.5) | `_root_.Band.growth` | Band/Polar/Growth | same, with −q for F₋ |
 | Proposition 8.2, (8.6) | `_root_.Band.positive` | Band/Polar/Positive | same |
 | Proposition 8.2, (8.7) | `_root_.Band.paired` | Band/Polar/Paired | same |
-| (8.11), the products | `_root_.Band.six` | Band/Polar/Products | same, the second one without the absolute value. Only the upper bound is used |
-| Lemma 8.3 | `_root_.Band.polar_of`, `Need.order_zero` | Band/Polar/Slope, Band/Need/Zero | inside |
+| (8.11), the products | `_root_.Band.six` | Band/Polar/Products | same |
+| Lemma 8.3 | `_root_.Band.polar_of`, `Need.order_zero`, `Need.has_first` | Band/Polar/Slope, Band/Need/Zero, Band/Need/Table | inside |
 | The error, (8.13) to (8.15) | `_root_.Band.inner_le`, `_root_.Band.Cert.polar_cell` | Band/Polar/Inner, Band/Polar/Cert/Sum | inside, with 128 intervals of a |
 
 ## Section 9
@@ -141,8 +141,8 @@ Notation: κ is `k0`, G is `Erasure.G`, B is `B4 v`, for the sign `Band.BB a`, b
 | Lemma 9.4 | `Band.Seven`, `Band.seven_of` | Band/Interfaces, Band/Seven/Main | same |
 | (9.8), the moments | `Band.abs3`, `Band.abs5`, `Band.abs7` | Band/Seven/Abs, Band/Seven/Abs5, Band/Seven/Abs7 | same |
 | B ≤ C₀ from (9.10) | `Band.Cap0`, `Band.cap0` | Band/Interfaces, Band/Seven/Join | same bound. Lean uses a list of its own with other weights b, e, c |
-| Lemma 9.5 | `Band.ChiBound`, `Band.chi_of`, `Band.chiTab`, `Band.Joint`, `Band.joint_of` | Band/Interfaces, Band/Chi/Sum, Band/Chi/Final, Band/Basic | same, with 9.869 for π², and Ξ as numbers on 81 intervals |
-| Lemma 9.6 | `Band.Fifteen`, `Band.fifteen`, `Band.e3_bound` | Band/Interfaces, Band/Fifteen/Main, Band/Fifteen/E3Sum | same, joined: the bound of e₃ is inserted |
+| Lemma 9.5 | `Band.ChiBound`, `Band.chi_of`, `Band.chiTab`, `Band.Joint`, `Band.joint_of` | Band/Interfaces, Band/Chi/Sum, Band/Chi/Final, Band/Basic | same, with Ξ as numbers on 81 intervals |
+| Lemma 9.6 | `Band.Fifteen`, `Band.fifteen`, `Band.e3_bound` | Band/Interfaces, Band/Fifteen/Main, Band/Fifteen/E3Sum | same, joined: the bound of e₃ is inserted. Lean has ā > 0 and the bound .002 for the last term of (9.13) as hypotheses and checks them on every interval |
 | B ≤ C₁, B ≤ C₂ | `Band.cap2` | Band/Fifteen/Cap2 | same bounds, with a list of its own |
 | (9.14) | `Band.Square`, `Band.square` | Band/Join, Band/Last | same |
 
@@ -164,7 +164,7 @@ Notation: κ is `k0`, G is `Erasure.G`, B is `B4 v`, for the sign `Band.BB a`, b
 | (11.1) | `Band.Dual.Sig.QQ_ge`, `Band.Dual.Sig.QQ_up` | Band/Dual/Signed/Draws | same |
 | Section 11.1, summed | `Band.Dual.Draws`, `Band.Dual.Sig.draws` | Band/Dual/Interfaces, Band/Dual/Signed/Collide | same |
 | (11.2), (11.3) | `Band.Dual.Moment`, `Band.Dual.moment` | Band/Dual/Interfaces, Band/Dual/Norms/Moment | same |
-| (11.4) | `Band.Dual.Nrm.Rec`, `Band.Dual.Nrm.recA`, `Band.Dual.Nrm.recT`, `Band.Dual.Nrm.recO` | Band/Dual/Norms/Rec | for the upper bounds of the moments, which alone are used |
+| (11.4) | `Band.Dual.Nrm.Rec`, `Band.Dual.Nrm.recA`, `Band.Dual.Nrm.recT`, `Band.Dual.Nrm.recO` | Band/Dual/Norms/Rec | same |
 | (11.5) | `Band.Dual.Coef`, `Band.Dual.coef` | Band/Dual/Interfaces, Band/Dual/Norms/Coef | same |
 | Lemma 11.1 | `Band.Dual.Fac9`, `Band.Dual.Fac10`, `Band.Dual.Factors`, `Band.Dual.factors` | Band/Dual/Interfaces, Band/Dual/Norms/Factors2 | same |
 | (11.7) | `Band.Dual.Pure`, `Band.Dual.Nrm.pure` | Band/Dual/Interfaces, Band/Dual/Norms/Pure | same, with the tail in elementary form |

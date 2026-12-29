@@ -35,7 +35,7 @@ For $p\le\frac13$ and $u>0$ the function $e^{pu^2/2}(1-p+p\cos u)$ has the deriv
 \begin{equation}\label{eq:pred}
  x'\le\E\abs V<\kappa\le x .
 \end{equation}
-The same bound in the direction of the vector $g_1=(g_{\{i\},\emptyset})_i$ gives $\norm{g_1}\le\kappa$.
+For $\frac1{20}\le p\le\frac14$, the range in which we use it, the same bound in the direction of the vector $g_1=(g_{\{i\},\emptyset})_i$ gives $\norm{g_1}\le\kappa$.
 
 Suppose failure at $r=\frac12$. Here $d=p^{1/2}=\frac12$, the bilinear form $\ip{Cf}g$ is at most $xx'+\frac12(\norm f_{1/2}^2-x^2)+\frac12(\norm g_P^2-x'^2)$, and $J_{1/2}=\frac23$. So~\eqref{eq:three} gives
 \begin{equation}\label{eq:half}
@@ -56,9 +56,9 @@ For $\mu t\ge\frac\pi2$ these three bounds, without the lower bound $0$, hold wi
 \[
  \int_{\pi/2\mu}^\infty\frac{\abs\Pi}{t^4}\,dt\le\Bigl[\Bigl(\frac2\pi\Bigr)^5\frac{e^{-\pi^2/(8M)}}{\sqrt M}+\frac{\sqrt{2\pi}}{90}\Bigl(1+\frac{28.4M}{\pi^2}\Bigr)\Bigr]D=:\frac{j_0(M)}\kappa D .
 \]
-\item Let $B\le C\le.026$ and $R=\pi/(2C^{1/4})$, $T=1.4/\sqrt C$, $V=2/\sqrt C$. Then
+\item Let $B\le C\le.026$ and $R=\sqrt{9.869}/(2C^{1/4})$, $T=1.4/\sqrt C$, $V=2/\sqrt C$. Then
 \begin{equation}\label{eq:F}
- \int_{\pi/2\mu}^\infty\frac{\abs\Pi}{Bt^4}\,dt\le\mathcal F(C):=\Bigl(\frac2\pi\Bigr)^4\Bigl[\frac{e^{-.33R^2}}{.66R}+\frac{e^{-.156T^2}}{.312T}\Bigr]+\frac{e^{-V^2/2}}{4V^3}+\frac{\sqrt{2\pi}}{24}\Bigl(1+\frac{5\sqrt C}{\pi^2}\Bigr)C .
+ \int_{\pi/2\mu}^\infty\frac{\abs\Pi}{Bt^4}\,dt\le\mathcal F(C):=\Bigl(\frac2\pi\Bigr)^4\Bigl[\frac{e^{-.33R^2}}{.66R}+\frac{e^{-.156T^2}}{.312T}\Bigr]+\frac{e^{-V^2/2}}{4V^3}+\frac{\sqrt{2\pi}}{24}\Bigl(1+\frac{5\sqrt C}{9.869}\Bigr)C .
 \end{equation}
 \end{enumerate}
 \end{lemma}
@@ -73,7 +73,7 @@ On this interval $h\ge\frac2\pi$, $h'\ge-\frac16$ and $h''\ge\frac1{75}$, so $e^
 
 (iii) In the second bound of~(ii) the terms with center $0$ contribute at most $e^{-R_0^2/2}R_0^{-5}$ with $R_0=\pi/(2\mu)$. Divide by $D\ge\mu^6$ and increase $\mu$ to $\sqrt M$, which is allowed up to $M=\frac{\pi^2}4$. For a center $c=\pi k/\abs{v_i}$ pair the points $c(1\pm y)$, $y\le\frac12$. The mean of $(1\pm y)^{-4}$ is at most $1+28.4y^2$, by convexity in $y^2$. Integrate over all of $\R$ and use $\sum k^{-4}=\pi^4/90$.
 
-(iv) By $\mu^4\le B$ the integral starts at least at $\pi/(2B^{1/4})$, where $1/(Bt^4)\le(2/\pi)^4$. By~(ii) the exponent is at least $.33t^2$ up to $1.4/\sqrt B$ and at least $.156t^2$ from there to $2/\sqrt B$. From $2/\sqrt B$ on use $1/(Bt^4)\le1/(4t^2)$ and the second bound of~(ii). The centers $0$ give $e^{-V^2/2}/(4V^3)$. For the others the mean of $(1\pm y)^{-2}$, $y\le\frac12$, is at most $1+5y^2$, again by convexity in $y^2$. Integrate over all of $\R$ and use $\sum k^{-2}=\frac{\pi^2}6$ and $s_i\le\sqrt B$. All terms increase with $B$.
+(iv) We use $\pi^2>9.869$. By $\mu^4\le B$ the integral starts at least at $\pi/(2B^{1/4})$, where $1/(Bt^4)\le(2/\pi)^4$. By~(ii) the exponent is at least $.33t^2$ up to $1.4/\sqrt B$ and at least $.156t^2$ from there to $2/\sqrt B$. From $2/\sqrt B$ on use $1/(Bt^4)\le1/(4t^2)$ and the second bound of~(ii). The centers $0$ give $e^{-V^2/2}/(4V^3)$. For the others the mean of $(1\pm y)^{-2}$, $y\le\frac12$, is at most $1+5y^2$, again by convexity in $y^2$. Integrate over all of $\R$ and use $\sum k^{-2}=\frac{\pi^2}6$ and $s_i\le\sqrt B$. All terms increase with $B$.
 \end{proof}
 
 \begin{lemma}\label{lem:abs3}
